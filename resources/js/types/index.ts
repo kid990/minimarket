@@ -136,6 +136,8 @@ export interface Sale {
     payment_method?: "efectivo" | "yape" | "plin" | "tarjeta" | null;
     payment_method_label?: string | null;
     change?: number;
+    items_count?: number;
+    product_images?: { name: string; image_url: string }[];
     metodo_pago?: "efectivo" | "yape" | "plin" | "tarjeta" | null;
     vuelto?: number;
     document_series?: string | null;

@@ -15,6 +15,7 @@ import {
     UserRound,
     Wallet,
     X,
+    XCircle,
 } from "@lucide/vue";
 import { toast } from "vue-sonner";
 import ProductThumb from "@/components/ProductThumb.vue";
@@ -424,7 +425,7 @@ const checkout = () => {
 
         <div
             v-if="!sesionAbierta"
-            class="flex flex-col gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 sm:flex-row sm:items-center sm:justify-between dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300"
+            class="flex flex-col gap-3 rounded-lg border border-warning/30 bg-warning/10 p-4 text-sm text-warning sm:flex-row sm:items-center sm:justify-between"
         >
             <div class="flex items-center gap-2">
                 <Wallet class="h-5 w-5" />
@@ -432,7 +433,7 @@ const checkout = () => {
             </div>
             <Link
                 href="/caja"
-                class="inline-flex items-center justify-center rounded-lg bg-amber-600 px-3 py-1.5 font-medium text-white hover:bg-amber-700"
+                class="inline-flex items-center justify-center rounded-lg bg-warning px-3 py-1.5 font-medium text-warning-foreground hover:bg-warning/90"
             >
                 Abrir caja
             </Link>
@@ -441,7 +442,7 @@ const checkout = () => {
             v-else
             class="flex items-center gap-2 text-sm text-muted-foreground"
         >
-            <Wallet class="h-4 w-4 text-green-600 dark:text-green-400" />
+            <Wallet class="h-4 w-4 text-success" />
             Caja abierta · Efectivo inicial
             {{ formatCurrency(props.sesion_caja?.monto_inicial ?? 0) }}
         </div>
@@ -457,7 +458,7 @@ const checkout = () => {
                     type="text"
                     inputmode="numeric"
                     placeholder="Escanear código de barras (F2)"
-                    class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                    class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     @keydown.enter.prevent="onScan"
                 />
             </div>
@@ -469,12 +470,12 @@ const checkout = () => {
                     v-model="search"
                     type="text"
                     placeholder="Buscar por nombre o SKU..."
-                    class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                    class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                 />
             </div>
             <select
                 v-model="selectedCategory"
-                class="rounded-lg border border-input bg-card px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                class="rounded-lg border border-input bg-card px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
             >
                 <option :value="null">Todas las categorías</option>
                 <option
@@ -504,10 +505,10 @@ const checkout = () => {
                 type="button"
                 :disabled="product.stock <= 0"
                 @click="addToCart(product)"
-                class="flex flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition hover:border-blue-400 hover:shadow disabled:cursor-not-allowed disabled:opacity-60"
+                class="flex flex-col overflow-hidden rounded-xl border border-border bg-card text-left transition hover:border-primary/40 hover:shadow disabled:cursor-not-allowed disabled:opacity-60"
             >
                 <div
-                    class="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-white"
+                    class="relative flex aspect-[4/5] w-full items-center justify-center overflow-hidden bg-card"
                 >
                     <img
                         v-if="product.thumbnail_url || product.image_url"
@@ -519,8 +520,9 @@ const checkout = () => {
                     <Package v-else class="h-8 w-8 text-muted-foreground" />
                     <span
                         v-if="product.stock <= 0"
-                        class="absolute right-0 top-0 bg-gray-400 px-3 py-1 text-sm text-white"
+                        class="absolute right-0 top-0 flex items-center gap-1 bg-danger px-3 py-1 text-sm text-danger-foreground"
                     >
+                        <XCircle class="h-4 w-4" />
                         Agotado
                     </span>
                 </div>
@@ -530,7 +532,14 @@ const checkout = () => {
                             {{ product.name }}
                         </span>
                         <span
-                            class="shrink-0 rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground"
+                            :class="[
+                                'shrink-0 rounded-full px-2 py-0.5 text-xs font-medium',
+                                product.stock <= 0
+                                    ? 'bg-danger/10 text-danger'
+                                    : product.min_stock && product.stock <= product.min_stock
+                                      ? 'bg-warning/10 text-warning'
+                                      : 'bg-success/10 text-success',
+                            ]"
                         >
                             {{ product.stock }}
                         </span>
@@ -539,7 +548,7 @@ const checkout = () => {
                         {{ product.category?.name || "Sin categoría" }}
                     </div>
                     <div
-                        class="mt-auto pt-2 font-mono text-base font-bold text-green-600 dark:text-green-400"
+                        class="mt-auto pt-2 font-mono text-base font-bold text-foreground"
                     >
                         {{ formatCurrency(Number(product.price)) }}
                     </div>
@@ -550,7 +559,7 @@ const checkout = () => {
 
     <button
         type="button"
-        class="fixed bottom-6 right-6 z-30 flex items-center gap-3 rounded-full bg-primary px-5 py-3.5 text-white shadow-xl transition hover:bg-primary/90"
+        class="fixed bottom-6 right-6 z-30 flex items-center gap-3 rounded-full bg-primary px-5 py-3.5 text-primary-foreground shadow-xl transition hover:bg-primary/90"
         @click="cartOpen = true"
     >
         <ShoppingCart class="h-5 w-5" />
@@ -655,7 +664,7 @@ const checkout = () => {
 
                         <button
                             type="button"
-                            class="rounded p-1 text-red-600 dark:text-red-400 hover:bg-red-100 dark:bg-red-950/40"
+                            class="rounded p-1 text-danger hover:bg-danger/10"
                             @click="cart.removeItem(item.product.id)"
                         >
                             <Trash2 class="h-4 w-4" />
@@ -669,7 +678,7 @@ const checkout = () => {
                     </label>
                     <select
                         v-model="documentType"
-                        class="mt-1 block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                        class="mt-1 block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     >
                         <option value="boleta">Boleta electrónica</option>
                         <option value="factura">Factura electrónica</option>
@@ -684,7 +693,7 @@ const checkout = () => {
                     </p>
                     <p
                         v-if="errors.document_type"
-                        class="mt-1 text-xs text-red-600 dark:text-red-400"
+                        class="mt-1 text-xs text-danger"
                     >
                         {{ errors.document_type }}
                     </p>
@@ -696,7 +705,7 @@ const checkout = () => {
                     </label>
                     <select
                         v-model="metodoPago"
-                        class="mt-1 block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                        class="mt-1 block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     >
                         <option
                             v-for="metodo in props.metodos_pago"
@@ -733,7 +742,7 @@ const checkout = () => {
                             type="text"
                             inputmode="numeric"
                             placeholder="DNI (8) o RUC (11)"
-                            class="block w-full rounded-lg border border-input px-3 py-2 pr-10 text-sm text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                            class="block w-full rounded-lg border border-input px-3 py-2 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                         />
                         <button
                             v-if="customerDocument"
@@ -756,7 +765,7 @@ const checkout = () => {
 
                     <p
                         v-else-if="lookupError"
-                        class="text-xs text-red-600 dark:text-red-400"
+                        class="text-xs text-danger"
                     >
                         {{ lookupError }}
                         <button
@@ -770,7 +779,7 @@ const checkout = () => {
 
                     <div
                         v-else-if="lookupResult"
-                        class="rounded-lg bg-green-100 p-3 text-xs text-green-700 dark:bg-green-950/40 dark:text-green-400"
+                        class="rounded-lg bg-success/10 p-3 text-xs text-success"
                     >
                         <div class="flex items-start gap-2">
                             <CheckCircle2 class="mt-0.5 h-4 w-4 shrink-0" />
@@ -812,13 +821,13 @@ const checkout = () => {
                                     ? 'Razón social'
                                     : 'Opcional'
                             "
-                            class="mt-1 block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                            class="mt-1 block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                         />
                     </div>
 
                     <p
                         v-if="rucInvalido"
-                        class="flex items-center gap-1 text-xs text-red-600 dark:text-red-400"
+                        class="flex items-center gap-1 text-xs text-danger"
                     >
                         <AlertTriangle class="h-3.5 w-3.5" />
                         El RUC no está ACTIVO/HABIDO. No se puede facturar.
@@ -826,13 +835,13 @@ const checkout = () => {
 
                     <p
                         v-if="errors.customer_document"
-                        class="text-xs text-red-600 dark:text-red-400"
+                        class="text-xs text-danger"
                     >
                         {{ errors.customer_document }}
                     </p>
                     <p
                         v-if="errors.customer_name"
-                        class="text-xs text-red-600 dark:text-red-400"
+                        class="text-xs text-danger"
                     >
                         {{ errors.customer_name }}
                     </p>
@@ -855,7 +864,7 @@ const checkout = () => {
                         <span>IGV incluido ({{ props.igv_percentage }}%)</span>
                         <span class="font-mono">{{ formatCurrency(igv) }}</span>
                     </div>
-                    <div class="flex items-center justify-between text-lg font-semibold text-foreground">
+                    <div class="flex items-center justify-between text-3xl font-bold text-foreground">
                         <span>Total</span>
                         <span class="font-mono">{{ formatCurrency(total) }}</span>
                     </div>
@@ -872,7 +881,7 @@ const checkout = () => {
                             step="0.01"
                             min="0"
                             placeholder="0.00"
-                            class="block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                            class="block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                         />
                         <button
                             type="button"
@@ -899,10 +908,10 @@ const checkout = () => {
                     {{ formatCurrency(total) }}
                 </div>
 
-                <p v-if="!sesionAbierta" class="text-xs text-red-600 dark:text-red-400">
+                <p v-if="!sesionAbierta" class="text-xs text-danger">
                     Abre la caja para poder cobrar.
                 </p>
-                <p v-if="errors.caja" class="text-xs text-red-600 dark:text-red-400">
+                <p v-if="errors.caja" class="text-xs text-danger">
                     {{ errors.caja }}
                 </p>
             </div>
@@ -915,10 +924,10 @@ const checkout = () => {
                         cart.items.value.length === 0 ||
                         !sesionAbierta
                     "
-                    class="w-full rounded-lg bg-primary px-4 py-2.5 font-medium text-white transition hover:bg-primary/90 disabled:opacity-50"
+                    class="min-h-12 w-full rounded-lg bg-success px-4 py-3 text-base font-semibold text-success-foreground transition hover:bg-success/90 disabled:opacity-50"
                     @click="checkout"
                 >
-                    Finalizar Venta · {{ formatCurrency(total) }}
+                    Cobrar {{ formatCurrency(total) }}
                 </button>
             </div>
         </aside>

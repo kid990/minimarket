@@ -74,6 +74,35 @@ class SaleTest extends TestCase
             ->has('sales.data', 5));
     }
 
+    public function test_index_incluye_imagenes_de_los_productos(): void
+    {
+        $this->producto->update([
+            'ruta_imagen' => 'products/tenant_1/test.webp',
+            'ruta_miniatura' => 'products/tenant_1/test_thumb.webp',
+        ]);
+
+        $sale = Venta::factory()
+            ->for($this->tenant)
+            ->for($this->cliente)
+            ->create(['estado' => 'paid']);
+
+        $sale->detalles()->create([
+            'producto_id' => $this->producto->id,
+            'cantidad' => 1,
+            'precio_unitario' => 100,
+            'total' => 100,
+        ]);
+
+        $response = $this->actingAs($this->user)->get('/ventas');
+
+        $response->assertInertia(fn ($page) => $page
+            ->component('Sales/Index')
+            ->has('sales.data', 1)
+            ->has('sales.data.0.product_images', 1)
+            ->where('sales.data.0.product_images.0.name', $this->producto->nombre)
+            ->where('sales.data.0.items_count', 1));
+    }
+
     public function test_usuario_no_puede_ver_ventas_de_otro_tenant(): void
     {
         $otherTenant = Tienda::factory()->create();

@@ -59,6 +59,8 @@ class DatabaseSeeder extends Seeder
 
         $this->seedStoreData($tienda2);
 
+        $this->call(ProductoImagenesSeeder::class);
+
         $this->command?->info(
             'Usuarios demo: superadmin@minimarket.test, admin@minimarket.test, cajero@minimarket.test, demo@example.com, another@example.com (contraseña: password).'
         );

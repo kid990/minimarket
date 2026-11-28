@@ -73,7 +73,7 @@ const getStatusBadge = (isActive: boolean) => {
             </div>
             <Link
                 href="/proveedores/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
             >
                 <Plus class="w-5 h-5" />
                 <span>Nuevo Proveedor</span>
@@ -89,20 +89,20 @@ const getStatusBadge = (isActive: boolean) => {
                 v-model="searchQuery"
                 type="text"
                 placeholder="Buscar por nombre, email o teléfono..."
-                class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
             />
         </div>
 
         <!-- Flash Messages -->
         <div
             v-if="page.props.flash?.success"
-            class="rounded-lg bg-green-100 dark:bg-green-950/40 p-4 text-green-700 dark:text-green-400"
+            class="rounded-lg bg-success/10 p-4 text-success"
         >
             {{ page.props.flash.success }}
         </div>
         <div
             v-if="page.props.flash?.error"
-            class="rounded-lg bg-red-100 dark:bg-red-950/40 p-4 text-red-700 dark:text-red-400"
+            class="rounded-lg bg-danger/10 p-4 text-danger"
         >
             {{ page.props.flash.error }}
         </div>
@@ -126,7 +126,7 @@ const getStatusBadge = (isActive: boolean) => {
             <Link
                 v-if="!searchQuery"
                 href="/proveedores/create"
-                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90 transition-colors"
+                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
             >
                 <Plus class="w-4 h-4" />
                 <span>Crear Proveedor</span>
@@ -217,7 +217,7 @@ const getStatusBadge = (isActive: boolean) => {
                                     :class="[
                                         'inline-flex rounded-full px-2 py-1 text-xs font-medium',
                                         supplier.is_active
-                                            ? 'bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-400'
+                                            ? 'bg-success/10 text-success'
                                             : 'bg-muted text-foreground/80',
                                     ]"
                                 >
@@ -236,7 +236,7 @@ const getStatusBadge = (isActive: boolean) => {
                                     </Link>
                                     <button
                                         @click="handleDelete(supplier.id)"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-red-600 dark:text-red-400 hover:bg-red-100 dark:bg-red-950/40 transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
                                     >
                                         <Trash2 class="w-4 h-4" />
                                     </button>

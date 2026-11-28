@@ -35,7 +35,7 @@ const formatCurrency = (value: number) =>
             </div>
             <Link
                 :href="`/productos/${product.id}/edit`"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white transition-colors hover:bg-primary/90"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
                 <Edit2 class="h-4 w-4" />
                 <span>Editar</span>
@@ -50,7 +50,7 @@ const formatCurrency = (value: number) =>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-3">
-            <div class="flex items-center justify-center overflow-hidden rounded-xl border border-border bg-white">
+            <div class="flex items-center justify-center overflow-hidden rounded-xl border border-border bg-card">
                 <img
                     v-if="product.thumbnail_url || product.image_url"
                     :src="product.thumbnail_url || product.image_url"
@@ -97,7 +97,7 @@ const formatCurrency = (value: number) =>
                     </div>
                     <div>
                         <dt class="text-sm text-muted-foreground">Precio de venta</dt>
-                        <dd class="font-mono text-lg font-semibold text-green-600 dark:text-green-400">
+                        <dd class="font-mono text-lg font-semibold text-success">
                             {{ formatCurrency(product.price) }}
                         </dd>
                     </div>
@@ -126,7 +126,7 @@ const formatCurrency = (value: number) =>
                                 :class="[
                                     'inline-flex rounded-full px-2 py-1 text-xs font-medium',
                                     product.is_active
-                                        ? 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400'
+                                        ? 'bg-success/10 text-success'
                                         : 'bg-muted text-foreground/80',
                                 ]"
                             >

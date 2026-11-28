@@ -165,7 +165,7 @@ const tipoLabel = (movimiento: Movimiento) =>
                     <button
                         type="submit"
                         :disabled="processing"
-                        class="w-full rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90 disabled:opacity-50"
+                        class="w-full rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
                     >
                         Registrar {{ tipo === "entrada" ? "entrada" : "salida" }}
                     </button>
@@ -215,8 +215,8 @@ const tipoLabel = (movimiento: Movimiento) =>
                                         :class="[
                                             'inline-flex rounded-full px-2 py-0.5 text-xs font-medium',
                                             movimiento.direccion === 'entrada'
-                                                ? 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400'
-                                                : 'bg-red-100 text-red-700 dark:bg-red-950/40 dark:text-red-400',
+                                                ? 'bg-success/10 text-success'
+                                                : 'bg-danger/10 text-danger',
                                         ]"
                                     >
                                         {{ tipoLabel(movimiento) }}

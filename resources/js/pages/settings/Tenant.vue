@@ -66,13 +66,13 @@ const getFieldError = (field: string) =>
                         v-model="form.name"
                         type="text"
                         :class="[
-                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                             getFieldError('name')
-                                ? 'border-red-200 dark:border-red-900'
+                                ? 'border-danger/30'
                                 : 'border-input',
                         ]"
                     />
-                    <p v-if="getFieldError('name')" class="mt-1 text-sm text-red-600 dark:text-red-400">
+                    <p v-if="getFieldError('name')" class="mt-1 text-sm text-danger">
                         {{ getFieldError("name") }}
                     </p>
                 </div>
@@ -86,13 +86,13 @@ const getFieldError = (field: string) =>
                             v-model="form.email"
                             type="email"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('email')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
-                        <p v-if="getFieldError('email')" class="mt-1 text-sm text-red-600 dark:text-red-400">
+                        <p v-if="getFieldError('email')" class="mt-1 text-sm text-danger">
                             {{ getFieldError("email") }}
                         </p>
                     </div>
@@ -105,13 +105,13 @@ const getFieldError = (field: string) =>
                             v-model="form.phone"
                             type="text"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('phone')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
-                        <p v-if="getFieldError('phone')" class="mt-1 text-sm text-red-600 dark:text-red-400">
+                        <p v-if="getFieldError('phone')" class="mt-1 text-sm text-danger">
                             {{ getFieldError("phone") }}
                         </p>
                     </div>
@@ -125,20 +125,20 @@ const getFieldError = (field: string) =>
                         v-model="form.address"
                         type="text"
                         :class="[
-                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                             getFieldError('address')
-                                ? 'border-red-200 dark:border-red-900'
+                                ? 'border-danger/30'
                                 : 'border-input',
                         ]"
                     />
-                    <p v-if="getFieldError('address')" class="mt-1 text-sm text-red-600 dark:text-red-400">
+                    <p v-if="getFieldError('address')" class="mt-1 text-sm text-danger">
                         {{ getFieldError("address") }}
                     </p>
                 </div>
 
                 <button
                     type="submit"
-                    class="rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90 transition-colors"
+                    class="rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                     Guardar Cambios
                 </button>

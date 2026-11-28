@@ -49,7 +49,7 @@ const roleLabel = (role: string) => (role === "admin" ? "Administrador" : "Cajer
             </div>
             <Link
                 href="/usuarios/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
             >
                 <Plus class="w-5 h-5" />
                 <span>Nuevo Usuario</span>
@@ -58,13 +58,13 @@ const roleLabel = (role: string) => (role === "admin" ? "Administrador" : "Cajer
 
         <div
             v-if="flash?.success"
-            class="rounded-lg bg-green-100 dark:bg-green-950/40 p-4 text-green-700 dark:text-green-400"
+            class="rounded-lg bg-success/10 p-4 text-success"
         >
             {{ flash.success }}
         </div>
         <div
             v-if="flash?.error"
-            class="rounded-lg bg-red-100 dark:bg-red-950/40 p-4 text-red-700 dark:text-red-400"
+            class="rounded-lg bg-danger/10 p-4 text-danger"
         >
             {{ flash.error }}
         </div>
@@ -150,7 +150,7 @@ const roleLabel = (role: string) => (role === "admin" ? "Administrador" : "Cajer
                                     </Link>
                                     <button
                                         @click="handleDelete(user)"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-red-600 dark:text-red-400 hover:bg-red-100 dark:bg-red-950/40 transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
                                     >
                                         <Trash2 class="w-4 h-4" />
                                     </button>

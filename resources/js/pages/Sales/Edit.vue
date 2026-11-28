@@ -163,13 +163,13 @@ const getFieldError = (field: string) => {
                             inputmode="numeric"
                             placeholder="Opcional"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('customer_document')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
-                        <p v-if="getFieldError('customer_document')" class="mt-1 text-sm text-red-600 dark:text-red-400">
+                        <p v-if="getFieldError('customer_document')" class="mt-1 text-sm text-danger">
                             {{ getFieldError("customer_document") }}
                         </p>
                     </div>
@@ -183,13 +183,13 @@ const getFieldError = (field: string) => {
                             type="text"
                             placeholder="Opcional"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('customer_name')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
-                        <p v-if="getFieldError('customer_name')" class="mt-1 text-sm text-red-600 dark:text-red-400">
+                        <p v-if="getFieldError('customer_name')" class="mt-1 text-sm text-danger">
                             {{ getFieldError("customer_name") }}
                         </p>
                     </div>
@@ -207,15 +207,15 @@ const getFieldError = (field: string) => {
                         v-model="form.invoice_number"
                         type="text"
                         :class="[
-                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                             getFieldError('invoice_number')
-                                ? 'border-red-200 dark:border-red-900'
+                                ? 'border-danger/30'
                                 : 'border-input',
                         ]"
                     />
                     <p
                         v-if="getFieldError('invoice_number')"
-                        class="mt-1 text-sm text-red-600 dark:text-red-400"
+                        class="mt-1 text-sm text-danger"
                     >
                         {{ getFieldError("invoice_number") }}
                     </p>
@@ -232,7 +232,7 @@ const getFieldError = (field: string) => {
                         <select
                             v-model="form.document_type"
                             :disabled="sale.sunat_status === 'accepted'"
-                            class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-60"
+                            class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             <option :value="null">Sin comprobante</option>
                             <option value="boleta">Boleta</option>
@@ -259,9 +259,9 @@ const getFieldError = (field: string) => {
                         <select
                             v-model="form.status"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('status')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         >
@@ -272,7 +272,7 @@ const getFieldError = (field: string) => {
                         </select>
                         <p
                             v-if="getFieldError('status')"
-                            class="mt-1 text-sm text-red-600 dark:text-red-400"
+                            class="mt-1 text-sm text-danger"
                         >
                             {{ getFieldError("status") }}
                         </p>
@@ -289,15 +289,15 @@ const getFieldError = (field: string) => {
                             v-model="form.invoice_date"
                             type="date"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('invoice_date')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
                         <p
                             v-if="getFieldError('invoice_date')"
-                            class="mt-1 text-sm text-red-600 dark:text-red-400"
+                            class="mt-1 text-sm text-danger"
                         >
                             {{ getFieldError("invoice_date") }}
                         </p>
@@ -316,15 +316,15 @@ const getFieldError = (field: string) => {
                             v-model="form.due_date"
                             type="date"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('due_date')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
                         <p
                             v-if="getFieldError('due_date')"
-                            class="mt-1 text-sm text-red-600 dark:text-red-400"
+                            class="mt-1 text-sm text-danger"
                         >
                             {{ getFieldError("due_date") }}
                         </p>
@@ -342,15 +342,15 @@ const getFieldError = (field: string) => {
                             type="text"
                             placeholder="ej. REF-2024-001"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('reference_number')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
                         <p
                             v-if="getFieldError('reference_number')"
-                            class="mt-1 text-sm text-red-600 dark:text-red-400"
+                            class="mt-1 text-sm text-danger"
                         >
                             {{ getFieldError("reference_number") }}
                         </p>
@@ -382,9 +382,9 @@ const getFieldError = (field: string) => {
                             <select
                                 v-model="item.product_id"
                                 :class="[
-                                    'block w-full rounded-lg border px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                    'block w-full rounded-lg border px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                     getFieldError(`items.${index}.product_id`)
-                                        ? 'border-red-200 dark:border-red-900'
+                                        ? 'border-danger/30'
                                         : 'border-input',
                                 ]"
                             >
@@ -400,7 +400,7 @@ const getFieldError = (field: string) => {
                             </select>
                             <p
                                 v-if="getFieldError(`items.${index}.product_id`)"
-                                class="mt-1 text-sm text-red-600 dark:text-red-400"
+                                class="mt-1 text-sm text-danger"
                             >
                                 {{ getFieldError(`items.${index}.product_id`) }}
                             </p>
@@ -413,15 +413,15 @@ const getFieldError = (field: string) => {
                                 min="1"
                                 placeholder="Cantidad"
                                 :class="[
-                                    'block w-full rounded-lg border px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                    'block w-full rounded-lg border px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                     getFieldError(`items.${index}.quantity`)
-                                        ? 'border-red-200 dark:border-red-900'
+                                        ? 'border-danger/30'
                                         : 'border-input',
                                 ]"
                             />
                             <p
                                 v-if="getFieldError(`items.${index}.quantity`)"
-                                class="mt-1 text-sm text-red-600 dark:text-red-400"
+                                class="mt-1 text-sm text-danger"
                             >
                                 {{ getFieldError(`items.${index}.quantity`) }}
                             </p>
@@ -434,13 +434,13 @@ const getFieldError = (field: string) => {
                         <button
                             type="button"
                             @click="removeItem(index)"
-                            class="inline-flex items-center justify-center rounded p-2 text-red-600 dark:text-red-400 hover:bg-red-100 dark:bg-red-950/40 transition-colors"
+                            class="inline-flex items-center justify-center rounded p-2 text-danger hover:bg-danger/10 transition-colors"
                             aria-label="Quitar producto"
                         >
                             <Trash2 class="w-4 h-4" />
                         </button>
                     </div>
-                    <p v-if="getFieldError('items')" class="text-sm text-red-600 dark:text-red-400">
+                    <p v-if="getFieldError('items')" class="text-sm text-danger">
                         {{ getFieldError("items") }}
                     </p>
                 </div>
@@ -468,7 +468,7 @@ const getFieldError = (field: string) => {
                     </label>
                     <select
                         v-model="form.metodo_pago"
-                        class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                        class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     >
                         <option value="efectivo">Efectivo</option>
                         <option value="yape">Yape</option>
@@ -489,15 +489,15 @@ const getFieldError = (field: string) => {
                         min="0"
                         placeholder="0.00"
                         :class="[
-                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                             getFieldError('amount_paid')
-                                ? 'border-red-200 dark:border-red-900'
+                                ? 'border-danger/30'
                                 : 'border-input',
                         ]"
                     />
                     <p
                         v-if="getFieldError('amount_paid')"
-                        class="mt-1 text-sm text-red-600 dark:text-red-400"
+                        class="mt-1 text-sm text-danger"
                     >
                         {{ getFieldError("amount_paid") }}
                     </p>
@@ -516,15 +516,15 @@ const getFieldError = (field: string) => {
                         rows="4"
                         placeholder="Notas adicionales..."
                         :class="[
-                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                            'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                             getFieldError('notes')
-                                ? 'border-red-200 dark:border-red-900'
+                                ? 'border-danger/30'
                                 : 'border-input',
                         ]"
                     ></textarea>
                     <p
                         v-if="getFieldError('notes')"
-                        class="mt-1 text-sm text-red-600 dark:text-red-400"
+                        class="mt-1 text-sm text-danger"
                     >
                         {{ getFieldError("notes") }}
                     </p>
@@ -534,7 +534,7 @@ const getFieldError = (field: string) => {
                 <div class="flex gap-3 pt-6">
                     <button
                         type="submit"
-                        class="flex-1 rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90 transition-colors"
+                        class="flex-1 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
                     >
                         Guardar Cambios
                     </button>

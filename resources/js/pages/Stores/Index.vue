@@ -51,7 +51,7 @@ const deactivate = (store: StoreRecord) => {
             </div>
             <Link
                 href="/tiendas/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
             >
                 <Plus class="w-5 h-5" />
                 <span>Nueva Tienda</span>
@@ -60,13 +60,13 @@ const deactivate = (store: StoreRecord) => {
 
         <div
             v-if="flash?.success"
-            class="rounded-lg bg-green-100 dark:bg-green-950/40 p-4 text-green-700 dark:text-green-400"
+            class="rounded-lg bg-success/10 p-4 text-success"
         >
             {{ flash.success }}
         </div>
         <div
             v-if="flash?.error"
-            class="rounded-lg bg-red-100 dark:bg-red-950/40 p-4 text-red-700 dark:text-red-400"
+            class="rounded-lg bg-danger/10 p-4 text-danger"
         >
             {{ flash.error }}
         </div>
@@ -154,7 +154,7 @@ const deactivate = (store: StoreRecord) => {
                                         'inline-flex rounded-full px-2 py-1 text-xs font-medium',
                                         store.cashiers_count >=
                                         store.max_cashiers
-                                            ? 'bg-amber-100 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400'
+                                            ? 'bg-warning/10 text-warning'
                                             : 'bg-muted text-foreground/80',
                                     ]"
                                 >
@@ -172,8 +172,8 @@ const deactivate = (store: StoreRecord) => {
                                     :class="[
                                         'inline-flex rounded-full px-2 py-1 text-xs font-medium',
                                         store.is_active
-                                            ? 'bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-400'
-                                            : 'bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400',
+                                            ? 'bg-success/10 text-success'
+                                            : 'bg-danger/10 text-danger',
                                     ]"
                                 >
                                     {{
@@ -196,7 +196,7 @@ const deactivate = (store: StoreRecord) => {
                                     <button
                                         v-if="store.is_active"
                                         @click="deactivate(store)"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-red-600 dark:text-red-400 hover:bg-red-100 dark:bg-red-950/40 transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
                                         title="Desactivar tienda"
                                     >
                                         <Power class="w-4 h-4" />

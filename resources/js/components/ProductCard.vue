@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Link } from "@inertiajs/vue3";
-import { Edit2, ImageOff, Trash2 } from "@lucide/vue";
+import { AlertTriangle, Edit2, ImageOff, Trash2, XCircle } from "@lucide/vue";
 import type { Product } from "@/types";
 
 interface Props {
@@ -23,11 +23,11 @@ function formatPrice(price: number): string {
 
 <template>
     <article
-        class="group relative flex w-full flex-col overflow-hidden bg-white text-center"
+        class="group relative flex w-full flex-col overflow-hidden bg-card text-center"
     >
-        <!-- Imagen: caja vertical (más alta que ancha), la foto se ajusta sin recortarse -->
+        <!-- Imagen: caja vertical (mǭs alta que ancha), la foto se ajusta sin recortarse -->
         <div
-            class="relative aspect-[4/5] w-full overflow-hidden bg-white"
+            class="relative aspect-[4/5] w-full overflow-hidden bg-card"
         >
             <img
                 v-if="product.thumbnail_url || product.image_url"
@@ -44,12 +44,20 @@ function formatPrice(price: number): string {
                 <span class="text-xs">Sin imagen</span>
             </div>
 
-            <!-- Agotado -->
+            <!-- Agotado / stock bajo -->
             <span
                 v-if="product.stock <= 0"
-                class="absolute right-0 top-0 bg-gray-400 px-3 py-1 text-sm text-white"
+                class="absolute right-0 top-0 flex items-center gap-1 bg-danger px-3 py-1 text-sm text-danger-foreground"
             >
+                <XCircle class="h-4 w-4" />
                 Agotado
+            </span>
+            <span
+                v-else-if="product.min_stock && product.stock <= product.min_stock"
+                class="absolute right-0 top-0 flex items-center gap-1 bg-warning px-3 py-1 text-sm text-warning-foreground"
+            >
+                <AlertTriangle class="h-4 w-4" />
+                Stock bajo
             </span>
 
             <!-- Acciones de administración (solo al pasar el mouse) -->
@@ -65,7 +73,7 @@ function formatPrice(price: number): string {
                 </Link>
                 <button
                     type="button"
-                    class="flex h-8 w-8 items-center justify-center rounded-full bg-card/95 text-muted-foreground shadow-sm transition-colors hover:bg-destructive hover:text-white"
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-card/95 text-muted-foreground shadow-sm transition-colors hover:bg-destructive hover:text-destructive-foreground"
                     :aria-label="`Eliminar ${product.name}`"
                     @click="$emit('delete', product.id)"
                 >
@@ -76,12 +84,12 @@ function formatPrice(price: number): string {
 
         <!-- Contenido inferior: marca, nombre (3 líneas) y precio -->
         <div class="flex flex-1 flex-col px-2 pb-2">
-            <p class="mt-4 text-lg text-gray-500">
+            <p class="mt-4 text-lg text-muted-foreground">
                 {{ product.category?.name || "Sin categoría" }}
             </p>
 
             <h3
-                class="line-clamp-3 min-h-[5.25rem] text-xl leading-7 text-gray-900 dark:text-foreground"
+                class="line-clamp-3 min-h-[5.25rem] text-xl leading-7 text-foreground dark:text-foreground"
             >
                 <Link
                     :href="`/productos/${product.id}`"
@@ -91,7 +99,7 @@ function formatPrice(price: number): string {
                 </Link>
             </h3>
 
-            <p class="mt-auto pt-1 font-mono text-xl text-gray-500">
+            <p class="mt-auto pt-1 font-mono text-xl text-muted-foreground">
                 {{ formatPrice(product.price) }}
             </p>
         </div>

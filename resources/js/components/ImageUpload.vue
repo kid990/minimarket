@@ -177,7 +177,7 @@ onBeforeUnmount(() => {
             </span>
         </button>
 
-        <p v-if="errorText" class="text-sm font-medium text-red-600 dark:text-red-400">
+        <p v-if="errorText" class="text-sm font-medium text-danger">
             {{ errorText }}
         </p>
         <p v-else class="text-xs text-muted-foreground">{{ hint }}</p>

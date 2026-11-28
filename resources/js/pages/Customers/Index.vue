@@ -46,7 +46,7 @@ const filteredCustomers = computed(() => {
                 v-model="searchQuery"
                 type="text"
                 placeholder="Buscar por nombre, documento o email..."
-                class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
             />
         </div>
 

@@ -196,7 +196,7 @@ if (flashMessage.value?.error) {
                 :class="[
                     'px-4 py-2 rounded-lg border transition-colors',
                     page.active
-                        ? 'bg-primary text-white border-blue-600'
+                        ? 'bg-primary text-primary-foreground border-primary'
                         : 'border-input text-foreground/80 hover:border-gray-400',
                 ]"
                 v-html="page.label"
@@ -211,7 +211,7 @@ if (flashMessage.value?.error) {
             <div class="bg-card rounded-xl border border-border-lg max-w-sm w-full p-6">
                 <div class="flex gap-3 mb-4">
                     <div class="flex-shrink-0">
-                        <AlertCircle class="w-6 h-6 text-red-600 dark:text-red-400" />
+                        <AlertCircle class="w-6 h-6 text-danger" />
                     </div>
                     <div>
                         <h3 class="text-lg font-semibold text-foreground">

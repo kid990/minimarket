@@ -121,7 +121,7 @@ const getStatusLabel = (status: string) => {
             </div>
             <a
                 :href="exportUrl"
-                class="inline-flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2 text-white hover:bg-green-700 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-success px-4 py-2 text-success-foreground hover:bg-success/90 transition-colors"
             >
                 <Download class="w-4 h-4" />
                 <span>Exportar CSV</span>
@@ -136,7 +136,7 @@ const getStatusLabel = (status: string) => {
                     <input
                         v-model="from"
                         type="date"
-                        class="mt-1 rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                        class="mt-1 rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     />
                 </div>
                 <div>
@@ -144,18 +144,18 @@ const getStatusLabel = (status: string) => {
                     <input
                         v-model="to"
                         type="date"
-                        class="mt-1 rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                        class="mt-1 rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     />
                 </div>
                 <button
                     type="button"
                     @click="applyFilter"
-                    class="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors"
+                    class="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                     Aplicar
                 </button>
-                <p v-if="errors.from" class="text-sm text-red-600 dark:text-red-400">{{ errors.from }}</p>
-                <p v-if="errors.to" class="text-sm text-red-600 dark:text-red-400">{{ errors.to }}</p>
+                <p v-if="errors.from" class="text-sm text-danger">{{ errors.from }}</p>
+                <p v-if="errors.to" class="text-sm text-danger">{{ errors.to }}</p>
             </div>
         </div>
 

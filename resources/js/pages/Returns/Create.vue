@@ -183,15 +183,15 @@ const getFieldError = (field: string) => errors[field] ?? null;
                             v-model="saleQuery"
                             type="text"
                             placeholder="Buscar por comprobante o cliente..."
-                            class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                            class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                         />
                         <select
                             v-model="form.sale_id"
                             @change="selectSale"
                             :class="[
-                                'mt-2 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-2 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('sale_id')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         >
@@ -206,7 +206,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                         </select>
                         <p
                             v-if="getFieldError('sale_id')"
-                            class="mt-1 text-sm text-red-600 dark:text-red-400"
+                            class="mt-1 text-sm text-danger"
                         >
                             {{ getFieldError("sale_id") }}
                         </p>
@@ -220,15 +220,15 @@ const getFieldError = (field: string) => errors[field] ?? null;
                             v-model="form.return_date"
                             type="date"
                             :class="[
-                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20',
+                                'mt-1 block w-full rounded-lg border px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20',
                                 getFieldError('return_date')
-                                    ? 'border-red-200 dark:border-red-900'
+                                    ? 'border-danger/30'
                                     : 'border-input',
                             ]"
                         />
                         <p
                             v-if="getFieldError('return_date')"
-                            class="mt-1 text-sm text-red-600 dark:text-red-400"
+                            class="mt-1 text-sm text-danger"
                         >
                             {{ getFieldError("return_date") }}
                         </p>
@@ -275,7 +275,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                     </label>
                     <select
                         v-model="form.reason"
-                        class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                        class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     >
                         <option value="">Selecciona un motivo</option>
                         <option value="Producto defectuoso">Producto defectuoso</option>
@@ -285,7 +285,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                     </select>
                     <p
                         v-if="getFieldError('reason')"
-                        class="mt-1 text-sm text-red-600 dark:text-red-400"
+                        class="mt-1 text-sm text-danger"
                     >
                         {{ getFieldError("reason") }}
                     </p>
@@ -298,7 +298,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                         </label>
                         <select
                             v-model="form.metodo_reembolso"
-                            class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                            class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                         >
                             <option value="efectivo">Efectivo</option>
                             <option value="yape">Yape</option>
@@ -307,7 +307,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                         </select>
                         <p
                             v-if="getFieldError('metodo_reembolso')"
-                            class="mt-1 text-sm text-red-600 dark:text-red-400"
+                            class="mt-1 text-sm text-danger"
                         >
                             {{ getFieldError("metodo_reembolso") }}
                         </p>
@@ -375,7 +375,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                             type="number"
                             min="0"
                             :max="item.available_quantity"
-                            class="block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                            class="block w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                         />
 
                         <div class="text-sm text-muted-foreground md:text-right">
@@ -387,14 +387,14 @@ const getFieldError = (field: string) => errors[field] ?? null;
                         </div>
                     </div>
 
-                    <p v-if="getFieldError('items')" class="text-sm text-red-600 dark:text-red-400">
+                    <p v-if="getFieldError('items')" class="text-sm text-danger">
                         {{ getFieldError("items") }}
                     </p>
                     <p
                         v-for="(message, key) in errors"
                         :key="key"
                         v-show="key.startsWith('items.')"
-                        class="text-sm text-red-600 dark:text-red-400"
+                        class="text-sm text-danger"
                     >
                         {{ message }}
                     </p>
@@ -418,7 +418,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                         v-model="form.notes"
                         rows="3"
                         placeholder="Detalles adicionales de la devolución..."
-                        class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                        class="mt-1 block w-full rounded-lg border border-input px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                     ></textarea>
                 </div>
 
@@ -427,7 +427,7 @@ const getFieldError = (field: string) => errors[field] ?? null;
                     <button
                         type="submit"
                         :disabled="processing"
-                        class="flex-1 rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90 transition-colors disabled:opacity-50"
+                        class="flex-1 rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 transition-colors disabled:opacity-50"
                     >
                         {{ processing ? "Registrando..." : "Registrar Devolución" }}
                     </button>

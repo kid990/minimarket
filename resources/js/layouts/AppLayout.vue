@@ -32,11 +32,11 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
 </script>
 
 <template>
-    <div class="min-h-screen bg-gray-50">
+    <div class="min-h-screen bg-background">
         <!-- Mobile sidebar toggle -->
         <button
             @click="sidebarOpen = !sidebarOpen"
-            class="fixed top-4 left-4 z-50 md:hidden p-2 rounded-lg bg-white shadow-lg"
+            class="fixed top-4 left-4 z-50 md:hidden p-2 rounded-lg bg-card shadow-lg"
         >
             <Menu v-if="!sidebarOpen" class="w-6 h-6" />
             <X v-else class="w-6 h-6" />
@@ -45,7 +45,7 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
         <!-- Sidebar -->
         <aside
             :class="[
-                'fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-40 transition-transform md:translate-x-0',
+                'fixed inset-y-0 left-0 w-64 bg-card shadow-lg z-40 transition-transform md:translate-x-0',
                 sidebarOpen ? 'translate-x-0' : '-translate-x-full',
             ]"
         >
@@ -54,7 +54,7 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                 <div class="flex items-center gap-3 p-6 border-b">
                     <div
                         v-if="tenant?.logo_url"
-                        class="w-10 h-10 rounded-lg bg-gray-100 overflow-hidden"
+                        class="w-10 h-10 rounded-lg bg-muted overflow-hidden"
                     >
                         <img
                             :src="tenant.logo_url"
@@ -64,19 +64,19 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                     </div>
                     <div
                         v-else
-                        class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center"
+                        class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center"
                     >
-                        <span class="text-white font-bold text-sm">{{
+                        <span class="text-primary-foreground font-bold text-sm">{{
                             (tenant?.name ?? "Plataforma")
                                 .charAt(0)
                                 .toUpperCase()
                         }}</span>
                     </div>
                     <div class="min-w-0">
-                        <h1 class="text-sm font-bold text-gray-900 truncate">
+                        <h1 class="text-sm font-bold text-foreground truncate">
                             {{ tenant?.name ?? "Plataforma" }}
                         </h1>
-                        <p class="text-xs text-gray-500 truncate">
+                        <p class="text-xs text-muted-foreground truncate">
                             {{ user.email }}
                         </p>
                     </div>
@@ -90,8 +90,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                             :class="[
                                 'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                                 $page.url === '/dashboard'
-                                    ? 'bg-blue-50 text-blue-600 font-medium'
-                                    : 'text-gray-700 hover:bg-gray-100',
+                                    ? 'bg-accent text-primary font-medium'
+                                    : 'text-foreground/80 hover:bg-muted',
                             ]"
                         >
                             <Home class="w-5 h-5" />
@@ -103,8 +103,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                             :class="[
                                 'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                                 $page.url.startsWith('/tiendas')
-                                    ? 'bg-blue-50 text-blue-600 font-medium'
-                                    : 'text-gray-700 hover:bg-gray-100',
+                                    ? 'bg-accent text-primary font-medium'
+                                    : 'text-foreground/80 hover:bg-muted',
                             ]"
                         >
                             <Store class="w-5 h-5" />
@@ -118,8 +118,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url === '/dashboard'
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <Home class="w-5 h-5" />
@@ -132,8 +132,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/categorias')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <Box class="w-5 h-5" />
@@ -146,8 +146,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/clientes')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <Users class="w-5 h-5" />
@@ -160,8 +160,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/proveedores')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <Briefcase class="w-5 h-5" />
@@ -174,8 +174,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/productos')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <Box class="w-5 h-5" />
@@ -188,8 +188,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/compras')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <ShoppingCart class="w-5 h-5" />
@@ -202,8 +202,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/ventas')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <FileText class="w-5 h-5" />
@@ -216,8 +216,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/punto-de-venta')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <ScanBarcode class="w-5 h-5" />
@@ -230,8 +230,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/devoluciones')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <RotateCcw class="w-5 h-5" />
@@ -244,8 +244,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/reportes')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <BarChart3 class="w-5 h-5" />
@@ -258,8 +258,8 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         :class="[
                             'flex items-center gap-3 px-4 py-2 rounded-lg transition-colors',
                             $page.url.startsWith('/usuarios')
-                                ? 'bg-blue-50 text-blue-600 font-medium'
-                                : 'text-gray-700 hover:bg-gray-100',
+                                ? 'bg-accent text-primary font-medium'
+                                : 'text-foreground/80 hover:bg-muted',
                         ]"
                     >
                         <Users class="w-5 h-5" />
@@ -272,7 +272,7 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                     <Link
                         v-if="isAdmin"
                         href="/mi-tienda"
-                        class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+                        class="flex items-center gap-3 px-4 py-2 rounded-lg text-foreground/80 hover:bg-muted transition-colors"
                     >
                         <Store class="w-5 h-5" />
                         <span>Mi Tienda</span>
@@ -280,7 +280,7 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
 
                     <Link
                         href="/settings"
-                        class="flex items-center gap-3 px-4 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
+                        class="flex items-center gap-3 px-4 py-2 rounded-lg text-foreground/80 hover:bg-muted transition-colors"
                     >
                         <Settings class="w-5 h-5" />
                         <span>Configuración</span>
@@ -290,7 +290,7 @@ const isSuperAdmin = computed(() => user.value?.role === "superadmin");
                         as="button"
                         method="post"
                         href="/logout"
-                        class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-red-600 hover:bg-red-50 transition-colors"
+                        class="w-full flex items-center gap-3 px-4 py-2 rounded-lg text-danger hover:bg-danger/10 transition-colors"
                     >
                         <LogOut class="w-5 h-5" />
                         <span>Cerrar sesión</span>

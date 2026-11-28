@@ -120,7 +120,7 @@ const cerrarCaja = () => {
                         min="0"
                         class="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground"
                     />
-                    <p v-if="abrirForm.errors.monto_inicial" class="mt-1 text-xs text-red-600">
+                    <p v-if="abrirForm.errors.monto_inicial" class="mt-1 text-xs text-danger">
                         {{ abrirForm.errors.monto_inicial }}
                     </p>
                 </div>
@@ -137,7 +137,7 @@ const cerrarCaja = () => {
                 <button
                     type="submit"
                     :disabled="abrirForm.processing"
-                    class="w-full rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90 disabled:opacity-50"
+                    class="w-full rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
                 >
                     Abrir caja
                 </button>
@@ -230,10 +230,10 @@ const cerrarCaja = () => {
                                 :class="[
                                     'font-mono font-semibold',
                                     diferencia === 0
-                                        ? 'text-green-600 dark:text-green-400'
+                                        ? 'text-success'
                                         : diferencia > 0
-                                          ? 'text-blue-600 dark:text-blue-400'
-                                          : 'text-red-600 dark:text-red-400',
+                                          ? 'text-success'
+                                          : 'text-danger',
                                 ]"
                             >
                                 {{ formatCurrency(diferencia) }}
@@ -252,7 +252,7 @@ const cerrarCaja = () => {
                         <button
                             type="submit"
                             :disabled="cerrarForm.processing"
-                            class="w-full rounded-lg bg-primary px-4 py-2 font-medium text-white hover:bg-primary/90 disabled:opacity-50"
+                            class="w-full rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
                         >
                             Cerrar caja
                         </button>
@@ -291,8 +291,8 @@ const cerrarCaja = () => {
                                 :class="[
                                     'px-4 py-2 text-right font-mono font-semibold',
                                     cierre.diferencia === 0
-                                        ? 'text-green-600 dark:text-green-400'
-                                        : 'text-red-600 dark:text-red-400',
+                                        ? 'text-success'
+                                        : 'text-danger',
                                 ]"
                             >
                                 {{ formatCurrency(cierre.diferencia) }}

@@ -80,12 +80,12 @@ const submit = () => {
                 </label>
                 <select
                     v-model="form.role"
-                    class="w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-ring/20"
+                    class="w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
                 >
                     <option value="cajero">Cajero</option>
                     <option value="admin">Administrador</option>
                 </select>
-                <p v-if="form.errors.role" class="mt-1 text-sm text-red-600 dark:text-red-400">
+                <p v-if="form.errors.role" class="mt-1 text-sm text-danger">
                     {{ form.errors.role }}
                 </p>
             </div>

@@ -29,7 +29,7 @@ class SaleController extends Controller
     {
         return Inertia::render('Sales/Index', [
             'sales' => Venta::query()
-                ->with('cliente')
+                ->with(['cliente', 'detalles.producto'])
                 ->where('tienda_id', auth()->user()->tienda_id)
                 ->latest()
                 ->paginate(15)
@@ -50,6 +50,15 @@ class SaleController extends Controller
                     'payment_method' => $venta->metodo_pago,
                     'payment_method_label' => $venta->metodo_pago_label,
                     'change' => (float) $venta->vuelto,
+                    'items_count' => $venta->detalles->count(),
+                    'product_images' => $venta->detalles
+                        ->map(fn ($item) => [
+                            'name' => $item->producto->nombre,
+                            'image_url' => $item->producto->thumbnail_url ?? $item->producto->image_url,
+                        ])
+                        ->filter(fn ($item) => filled($item['image_url']))
+                        ->take(3)
+                        ->values(),
                 ]),
         ]);
     }

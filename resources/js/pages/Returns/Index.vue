@@ -57,7 +57,7 @@ const refundLabel = (method?: string | null) => {
             </div>
             <Link
                 href="/devoluciones/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
             >
                 <Plus class="w-5 h-5" />
                 <span>Nueva Devolución</span>
@@ -78,7 +78,7 @@ const refundLabel = (method?: string | null) => {
             </p>
             <Link
                 href="/devoluciones/create"
-                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90 transition-colors"
+                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
             >
                 <Plus class="w-4 h-4" />
                 <span>Crear Devolución</span>
@@ -151,7 +151,7 @@ const refundLabel = (method?: string | null) => {
                                     :class="[
                                         'inline-flex rounded-full px-2 py-1 text-xs font-medium',
                                         ret.restock
-                                            ? 'bg-green-100 text-green-700 dark:bg-green-950/40 dark:text-green-400'
+                                            ? 'bg-success/10 text-success'
                                             : 'bg-muted text-foreground/80',
                                     ]"
                                 >

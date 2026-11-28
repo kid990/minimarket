@@ -63,14 +63,14 @@ const emitDocument = () => {
 const getSunatBadgeClass = (status?: string | null) => {
     const classes: Record<string, string> = {
         accepted:
-            "bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-400",
+            "bg-success/10 text-success",
         generated:
-            "bg-yellow-100 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-400",
+            "bg-warning/10 text-warning",
         pending:
-            "bg-yellow-100 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-400",
+            "bg-warning/10 text-warning",
         rejected:
-            "bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400",
-        error: "bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400",
+            "bg-danger/10 text-danger",
+        error: "bg-danger/10 text-danger",
     };
     return classes[status ?? ""] || "bg-muted/50 text-foreground/80";
 };
@@ -88,9 +88,9 @@ const getStatusLabel = (status: string) => {
 const getStatusBadgeClass = (status: string) => {
     const classes: Record<string, string> = {
         draft: "bg-muted/50 text-foreground/80",
-        pending: "bg-yellow-100 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-400",
-        paid: "bg-green-100 dark:bg-green-950/40 text-green-700 dark:text-green-400",
-        cancelled: "bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400",
+        pending: "bg-warning/10 text-warning",
+        paid: "bg-success/10 text-success",
+        cancelled: "bg-danger/10 text-danger",
     };
     return classes[status] || "bg-muted/50 text-foreground/80";
 };
@@ -142,7 +142,7 @@ const formatDate = (date?: string) => {
 
             <Link
                 :href="`/ventas/${sale.id}/edit`"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
             >
                 <Edit2 class="w-4 h-4" />
                 <span>Editar</span>
@@ -271,13 +271,13 @@ const formatDate = (date?: string) => {
                     </p>
                     <p
                         v-if="sunatHint"
-                        class="mt-1 text-xs text-amber-600 dark:text-amber-400"
+                        class="mt-1 text-xs text-warning"
                     >
                         {{ sunatHint }}
                     </p>
                     <p
                         v-if="sale.document_type && !sale.nubefact_configured"
-                        class="mt-1 text-xs text-yellow-600 dark:text-yellow-400"
+                        class="mt-1 text-xs text-warning"
                     >
                         Nubefact no está configurado, no se puede emitir.
                     </p>
@@ -316,7 +316,7 @@ const formatDate = (date?: string) => {
                         type="button"
                         :disabled="emitProcessing"
                         @click="emitDocument"
-                        class="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-white hover:bg-primary/90 disabled:opacity-50"
+                        class="inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
                     >
                         <Send class="h-4 w-4" />
                         {{ emitProcessing ? "Enviando..." : "Emitir comprobante" }}

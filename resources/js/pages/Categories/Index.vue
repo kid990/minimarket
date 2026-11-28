@@ -137,7 +137,7 @@ if (flashMessage.value?.error) {
                                 </Link>
                                 <button
                                     @click="handleDelete(category.id)"
-                                    class="inline-flex items-center gap-1 rounded px-2 py-1 text-red-600 dark:text-red-400 hover:bg-red-100 dark:bg-red-950/40 transition-colors"
+                                    class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
                                     title="Eliminar categoría"
                                 >
                                     <Trash2 class="w-4 h-4" />
@@ -187,7 +187,7 @@ if (flashMessage.value?.error) {
             <div class="bg-card rounded-xl border border-border-lg max-w-sm w-full p-6">
                 <div class="flex gap-3 mb-4">
                     <div class="flex-shrink-0">
-                        <AlertCircle class="w-6 h-6 text-red-600 dark:text-red-400" />
+                        <AlertCircle class="w-6 h-6 text-danger" />
                     </div>
                     <div>
                         <h3 class="text-lg font-semibold text-foreground">

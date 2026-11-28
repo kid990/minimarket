@@ -31,7 +31,7 @@ const paddingClass = computed(() =>
 <template>
     <div
         :class="[
-            'flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-white',
+            'flex shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card',
             sizeClass,
         ]"
     >
