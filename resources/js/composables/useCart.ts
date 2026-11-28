@@ -1,5 +1,5 @@
-import { computed, ref } from "vue";
-import type { Product } from "@/types";
+import { computed, ref } from 'vue';
+import type { Product } from '@/types';
 
 export interface CartItem {
     product: Product;
@@ -58,7 +58,8 @@ export function useCart() {
     };
 
     const quantityOf = (productId: number) =>
-        items.value.find((item) => item.product.id === productId)?.quantity ?? 0;
+        items.value.find((item) => item.product.id === productId)?.quantity ??
+        0;
 
     return {
         items,

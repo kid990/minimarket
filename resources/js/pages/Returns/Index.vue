@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Link } from "@inertiajs/vue3";
-import { Plus, RotateCcw } from "@lucide/vue";
+import { Link } from '@inertiajs/vue3';
+import { Plus, RotateCcw } from '@lucide/vue';
 
 interface ReturnRow {
     id: number;
@@ -24,42 +24,48 @@ interface Props {
 defineProps<Props>();
 
 const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(value);
 
-const formatDate = (date: string) => new Date(date).toLocaleDateString("es-PE");
+const formatDate = (date: string) => new Date(date).toLocaleDateString('es-PE');
 
 const refundLabel = (method?: string | null) => {
     const labels: Record<string, string> = {
-        efectivo: "Efectivo",
-        yape: "Yape",
-        plin: "Plin",
-        tarjeta: "Tarjeta",
+        efectivo: 'Efectivo',
+        yape: 'Yape',
+        plin: 'Plin',
+        tarjeta: 'Tarjeta',
     };
 
-    return method ? (labels[method] ?? method) : "—";
+    return method ? (labels[method] ?? method) : '—';
 };
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <!-- Header -->
         <div
             class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
         >
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">Devoluciones</h1>
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
+                    Devoluciones
+                </h1>
                 <p class="mt-1 text-muted-foreground">
                     Registra devoluciones de ventas y repón el inventario
                 </p>
             </div>
             <Link
                 href="/devoluciones/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-5 h-5" />
+                <Plus class="h-5 w-5" />
                 <span>Nueva Devolución</span>
             </Link>
         </div>
@@ -78,9 +84,9 @@ const refundLabel = (method?: string | null) => {
             </p>
             <Link
                 href="/devoluciones/create"
-                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-4 h-4" />
+                <Plus class="h-4 w-4" />
                 <span>Crear Devolución</span>
             </Link>
         </div>
@@ -94,28 +100,44 @@ const refundLabel = (method?: string | null) => {
                 <table class="w-full">
                     <thead>
                         <tr class="border-b border-border bg-muted/50">
-                            <th class="px-6 py-3 text-left text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-left text-sm font-semibold text-foreground"
+                            >
                                 Devolución
                             </th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-left text-sm font-semibold text-foreground"
+                            >
                                 Factura
                             </th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-left text-sm font-semibold text-foreground"
+                            >
                                 Fecha
                             </th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-left text-sm font-semibold text-foreground"
+                            >
                                 Motivo
                             </th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-left text-sm font-semibold text-foreground"
+                            >
                                 Reembolso
                             </th>
-                            <th class="px-6 py-3 text-left text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-left text-sm font-semibold text-foreground"
+                            >
                                 Stock
                             </th>
-                            <th class="px-6 py-3 text-right text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-right text-sm font-semibold text-foreground"
+                            >
                                 Items
                             </th>
-                            <th class="px-6 py-3 text-right text-sm font-semibold text-foreground">
+                            <th
+                                class="px-6 py-3 text-right text-sm font-semibold text-foreground"
+                            >
                                 Total
                             </th>
                         </tr>
@@ -124,9 +146,11 @@ const refundLabel = (method?: string | null) => {
                         <tr
                             v-for="ret in returns.data"
                             :key="ret.id"
-                            class="hover:bg-muted/50 transition-colors"
+                            class="transition-colors hover:bg-muted/50"
                         >
-                            <td class="px-6 py-4 text-sm font-medium text-foreground">
+                            <td
+                                class="px-6 py-4 text-sm font-medium text-foreground"
+                            >
                                 {{ ret.return_number }}
                             </td>
                             <td class="px-6 py-4">
@@ -141,7 +165,7 @@ const refundLabel = (method?: string | null) => {
                                 {{ formatDate(ret.return_date) }}
                             </td>
                             <td class="px-6 py-4 text-sm text-muted-foreground">
-                                {{ ret.reason || "—" }}
+                                {{ ret.reason || '—' }}
                             </td>
                             <td class="px-6 py-4 text-sm text-muted-foreground">
                                 {{ refundLabel(ret.refund_method) }}
@@ -155,13 +179,21 @@ const refundLabel = (method?: string | null) => {
                                             : 'bg-muted text-foreground/80',
                                     ]"
                                 >
-                                    {{ ret.restock ? "Reingresó" : "No reingresó" }}
+                                    {{
+                                        ret.restock
+                                            ? 'Reingresó'
+                                            : 'No reingresó'
+                                    }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 text-right text-sm text-foreground">
+                            <td
+                                class="px-6 py-4 text-right text-sm text-foreground"
+                            >
                                 {{ ret.items_count }}
                             </td>
-                            <td class="px-6 py-4 text-right text-sm font-medium text-foreground">
+                            <td
+                                class="px-6 py-4 text-right text-sm font-medium text-foreground"
+                            >
                                 {{ formatCurrency(ret.total) }}
                             </td>
                         </tr>

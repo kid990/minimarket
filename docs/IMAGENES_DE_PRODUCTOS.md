@@ -6,16 +6,16 @@ distintos, se verán más pequeñas o con más espacio en blanco dentro de la ta
 
 ## Especificación recomendada
 
-| Campo | Valor |
-| --- | --- |
-| Proporción | **4:5 (vertical, más alta que ancha)** |
-| Tamaño recomendado | **800 × 1000 px** |
-| Mínimo aceptado por la validación | 200 × 200 px |
-| Máximo aceptado | 4000 × 4000 px |
-| Peso máximo | 4 MB |
-| Formato recomendado | **WEBP** (también se aceptan JPG y PNG) |
-| Fondo | Blanco o transparente |
-| Composición | Producto centrado, ocupando ~80 % del cuadro |
+| Campo                             | Valor                                        |
+| --------------------------------- | -------------------------------------------- |
+| Proporción                        | **4:5 (vertical, más alta que ancha)**       |
+| Tamaño recomendado                | **800 × 1000 px**                            |
+| Mínimo aceptado por la validación | 200 × 200 px                                 |
+| Máximo aceptado                   | 4000 × 4000 px                               |
+| Peso máximo                       | 4 MB                                         |
+| Formato recomendado               | **WEBP** (también se aceptan JPG y PNG)      |
+| Fondo                             | Blanco o transparente                        |
+| Composición                       | Producto centrado, ocupando ~80 % del cuadro |
 
 Las imágenes se aceptan desde **Productos → Nuevo producto / Editar producto**.
 

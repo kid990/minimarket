@@ -31,11 +31,11 @@ php artisan serve
 
 ## Usuarios de demo
 
-| Rol | Email | Contraseña |
-| --- | --- | --- |
+| Rol        | Email                        | Contraseña |
+| ---------- | ---------------------------- | ---------- |
 | Superadmin | `superadmin@minimarket.test` | `password` |
-| Admin | `admin@minimarket.test` | `password` |
-| Cajero | `cajero@minimarket.test` | `password` |
+| Admin      | `admin@minimarket.test`      | `password` |
+| Cajero     | `cajero@minimarket.test`     | `password` |
 
 ## Documentación
 

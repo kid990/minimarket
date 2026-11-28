@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { ref } from "vue";
-import { router } from "@inertiajs/vue3";
-import { Boxes } from "@lucide/vue";
-import { toast } from "vue-sonner";
+import { ref } from 'vue';
+import { router } from '@inertiajs/vue3';
+import { Boxes } from '@lucide/vue';
+import { toast } from 'vue-sonner';
 
 interface ProductoOption {
     id: number;
@@ -16,7 +16,7 @@ interface Movimiento {
     id: number;
     producto: { id: number | null; name: string | null; sku: string | null };
     tipo: string;
-    direccion: "entrada" | "salida";
+    direccion: 'entrada' | 'salida';
     cantidad: number;
     costo_unitario: number;
     motivo: string | null;
@@ -37,23 +37,23 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const filtroProducto = ref<number | "">(props.producto_id ?? "");
-const tipo = ref<"entrada" | "salida">("entrada");
-const productoId = ref<number | "">(props.producto_id ?? "");
+const filtroProducto = ref<number | ''>(props.producto_id ?? '');
+const tipo = ref<'entrada' | 'salida'>('entrada');
+const productoId = ref<number | ''>(props.producto_id ?? '');
 const cantidad = ref(1);
-const motivo = ref("");
+const motivo = ref('');
 const processing = ref(false);
 
 const submit = () => {
-    if (!productoId.value || cantidad.value < 1 || motivo.value.trim() === "") {
-        toast.error("Completa producto, cantidad y motivo.");
+    if (!productoId.value || cantidad.value < 1 || motivo.value.trim() === '') {
+        toast.error('Completa producto, cantidad y motivo.');
         return;
     }
 
     processing.value = true;
 
     router.post(
-        tipo.value === "entrada" ? "/inventario/entrada" : "/inventario/salida",
+        tipo.value === 'entrada' ? '/inventario/entrada' : '/inventario/salida',
         {
             producto_id: Number(productoId.value),
             cantidad: Number(cantidad.value),
@@ -62,11 +62,11 @@ const submit = () => {
         {
             preserveScroll: true,
             onSuccess: () => {
-                motivo.value = "";
+                motivo.value = '';
                 cantidad.value = 1;
-                toast.success("Movimiento registrado.");
+                toast.success('Movimiento registrado.');
             },
-            onError: () => toast.error("No se pudo registrar el movimiento."),
+            onError: () => toast.error('No se pudo registrar el movimiento.'),
             onFinish: () => {
                 processing.value = false;
             },
@@ -76,24 +76,24 @@ const submit = () => {
 
 const filtrar = () => {
     router.get(
-        "/inventario",
+        '/inventario',
         filtroProducto.value ? { producto_id: filtroProducto.value } : {},
         { preserveState: true, preserveScroll: true },
     );
 };
 
 const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(value);
 
 const formatDate = (value: string | null) =>
-    value ? new Date(value).toLocaleString("es-PE") : "—";
+    value ? new Date(value).toLocaleString('es-PE') : '—';
 
 const tipoLabel = (movimiento: Movimiento) =>
     movimiento.tipo
-        .replaceAll("_", " ")
+        .replaceAll('_', ' ')
         .replace(/\b\w/g, (letter) => letter.toUpperCase());
 </script>
 
@@ -104,7 +104,9 @@ const tipoLabel = (movimiento: Movimiento) =>
                 <Boxes class="h-6 w-6" />
             </div>
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
                     Inventario
                 </h1>
                 <p class="text-muted-foreground">
@@ -114,25 +116,39 @@ const tipoLabel = (movimiento: Movimiento) =>
         </div>
 
         <div class="grid gap-4 lg:grid-cols-3">
-            <div class="rounded-xl border border-border bg-card p-4 lg:col-span-1">
-                <h2 class="font-semibold text-foreground">Registrar movimiento</h2>
+            <div
+                class="rounded-xl border border-border bg-card p-4 lg:col-span-1"
+            >
+                <h2 class="font-semibold text-foreground">
+                    Registrar movimiento
+                </h2>
 
                 <form class="mt-3 space-y-3" @submit.prevent="submit">
                     <div>
-                        <label class="block text-sm font-medium text-foreground/80">Producto</label>
+                        <label
+                            class="block text-sm font-medium text-foreground/80"
+                            >Producto</label
+                        >
                         <select
                             v-model="productoId"
                             class="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground"
                         >
                             <option value="">Selecciona un producto</option>
-                            <option v-for="product in products" :key="product.id" :value="product.id">
+                            <option
+                                v-for="product in products"
+                                :key="product.id"
+                                :value="product.id"
+                            >
                                 {{ product.name }} · stock {{ product.stock }}
                             </option>
                         </select>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-foreground/80">Tipo</label>
+                        <label
+                            class="block text-sm font-medium text-foreground/80"
+                            >Tipo</label
+                        >
                         <select
                             v-model="tipo"
                             class="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground"
@@ -143,7 +159,10 @@ const tipoLabel = (movimiento: Movimiento) =>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-foreground/80">Cantidad</label>
+                        <label
+                            class="block text-sm font-medium text-foreground/80"
+                            >Cantidad</label
+                        >
                         <input
                             v-model.number="cantidad"
                             type="number"
@@ -153,7 +172,10 @@ const tipoLabel = (movimiento: Movimiento) =>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-foreground/80">Motivo *</label>
+                        <label
+                            class="block text-sm font-medium text-foreground/80"
+                            >Motivo *</label
+                        >
                         <textarea
                             v-model="motivo"
                             rows="2"
@@ -167,13 +189,16 @@ const tipoLabel = (movimiento: Movimiento) =>
                         :disabled="processing"
                         class="w-full rounded-lg bg-primary px-4 py-2 font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
                     >
-                        Registrar {{ tipo === "entrada" ? "entrada" : "salida" }}
+                        Registrar
+                        {{ tipo === 'entrada' ? 'entrada' : 'salida' }}
                     </button>
                 </form>
             </div>
 
             <div class="rounded-xl border border-border bg-card lg:col-span-2">
-                <div class="flex flex-col gap-3 border-b border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+                <div
+                    class="flex flex-col gap-3 border-b border-border px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                >
                     <h2 class="font-semibold text-foreground">Movimientos</h2>
                     <select
                         v-model="filtroProducto"
@@ -181,20 +206,29 @@ const tipoLabel = (movimiento: Movimiento) =>
                         @change="filtrar"
                     >
                         <option value="">Todos los productos</option>
-                        <option v-for="product in products" :key="product.id" :value="product.id">
+                        <option
+                            v-for="product in products"
+                            :key="product.id"
+                            :value="product.id"
+                        >
                             {{ product.name }}
                         </option>
                     </select>
                 </div>
 
-                <div v-if="movimientos.data.length === 0" class="p-6 text-center text-sm text-muted-foreground">
+                <div
+                    v-if="movimientos.data.length === 0"
+                    class="p-6 text-center text-sm text-muted-foreground"
+                >
                     No hay movimientos todavía.
                 </div>
 
                 <div v-else class="overflow-x-auto">
                     <table class="w-full text-sm">
                         <thead>
-                            <tr class="border-b border-border bg-muted/50 text-left text-muted-foreground">
+                            <tr
+                                class="border-b border-border bg-muted/50 text-left text-muted-foreground"
+                            >
                                 <th class="px-4 py-2">Fecha</th>
                                 <th class="px-4 py-2">Producto</th>
                                 <th class="px-4 py-2">Movimiento</th>
@@ -204,11 +238,21 @@ const tipoLabel = (movimiento: Movimiento) =>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="movimiento in movimientos.data" :key="movimiento.id" class="border-b border-border/60">
-                                <td class="px-4 py-2 text-muted-foreground">{{ formatDate(movimiento.created_at) }}</td>
+                            <tr
+                                v-for="movimiento in movimientos.data"
+                                :key="movimiento.id"
+                                class="border-b border-border/60"
+                            >
+                                <td class="px-4 py-2 text-muted-foreground">
+                                    {{ formatDate(movimiento.created_at) }}
+                                </td>
                                 <td class="px-4 py-2">
-                                    <div class="font-medium text-foreground">{{ movimiento.producto.name }}</div>
-                                    <div class="text-xs text-muted-foreground">{{ movimiento.producto.sku }}</div>
+                                    <div class="font-medium text-foreground">
+                                        {{ movimiento.producto.name }}
+                                    </div>
+                                    <div class="text-xs text-muted-foreground">
+                                        {{ movimiento.producto.sku }}
+                                    </div>
                                 </td>
                                 <td class="px-4 py-2">
                                     <span
@@ -223,12 +267,24 @@ const tipoLabel = (movimiento: Movimiento) =>
                                     </span>
                                 </td>
                                 <td class="px-4 py-2 text-right font-mono">
-                                    {{ movimiento.direccion === "entrada" ? "+" : "-" }}{{ movimiento.cantidad }}
+                                    {{
+                                        movimiento.direccion === 'entrada'
+                                            ? '+'
+                                            : '-'
+                                    }}{{ movimiento.cantidad }}
                                 </td>
                                 <td class="px-4 py-2 text-right font-mono">
-                                    {{ movimiento.costo_unitario ? formatCurrency(movimiento.costo_unitario) : "—" }}
+                                    {{
+                                        movimiento.costo_unitario
+                                            ? formatCurrency(
+                                                  movimiento.costo_unitario,
+                                              )
+                                            : '—'
+                                    }}
                                 </td>
-                                <td class="px-4 py-2 text-muted-foreground">{{ movimiento.motivo || "—" }}</td>
+                                <td class="px-4 py-2 text-muted-foreground">
+                                    {{ movimiento.motivo || '—' }}
+                                </td>
                             </tr>
                         </tbody>
                     </table>

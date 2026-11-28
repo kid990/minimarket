@@ -110,8 +110,8 @@ php artisan make:test ProductTest --unit
 
 ```vue
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import type { Product } from "@/types";
+import { ref, computed } from 'vue';
+import type { Product } from '@/types';
 
 interface Props {
     product: Product;
@@ -184,24 +184,24 @@ test('usuario no puede ver productos de otro tenant', function () {
 
 ```typescript
 // resources/js/tests/product.test.ts
-import { describe, it, expect } from "vitest";
-import { mount } from "@vue/test-utils";
-import ProductCard from "@/components/ProductCard.vue";
+import { describe, it, expect } from 'vitest';
+import { mount } from '@vue/test-utils';
+import ProductCard from '@/components/ProductCard.vue';
 
-describe("ProductCard", () => {
-    it("muestra el nombre del producto", () => {
+describe('ProductCard', () => {
+    it('muestra el nombre del producto', () => {
         const wrapper = mount(ProductCard, {
             props: {
                 product: {
                     id: 1,
-                    name: "Test Product",
+                    name: 'Test Product',
                     price: 10.0,
                     stock: 100,
                 },
             },
         });
 
-        expect(wrapper.text()).toContain("Test Product");
+        expect(wrapper.text()).toContain('Test Product');
     });
 });
 ```
@@ -339,7 +339,7 @@ function getUser(id: any): any {
 ```vue
 <script setup lang="ts">
 // ✅ Correcto
-import { ref } from "vue";
+import { ref } from 'vue';
 
 interface Props {
     title: string;
@@ -369,7 +369,7 @@ const localCount = ref(props.count);
 
 ```vue
 <!-- ✅ Correcto -->
-<button class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+<button class="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">
   Guardar
 </button>
 
@@ -515,13 +515,13 @@ $products = Product::all();
 // ✅ Lazy loading de rutas
 const routes = [
     {
-        path: "/products",
-        component: () => import("@/pages/Products/Index.vue"),
+        path: '/products',
+        component: () => import('@/pages/Products/Index.vue'),
     },
 ];
 
 // ❌ Import síncrono
-import ProductIndex from "@/pages/Products/Index.vue";
+import ProductIndex from '@/pages/Products/Index.vue';
 ```
 
 ## Code Review Checklist

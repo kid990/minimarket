@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Link } from "@inertiajs/vue3";
-import { AlertTriangle, Edit2, ImageOff, Trash2, XCircle } from "@lucide/vue";
-import type { Product } from "@/types";
+import { Link } from '@inertiajs/vue3';
+import { AlertTriangle, Edit2, ImageOff, Trash2, XCircle } from '@lucide/vue';
+import type { Product } from '@/types';
 
 interface Props {
     product: Product;
@@ -14,9 +14,9 @@ defineEmits<{
 }>();
 
 function formatPrice(price: number): string {
-    return new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    return new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(price);
 }
 </script>
@@ -26,9 +26,7 @@ function formatPrice(price: number): string {
         class="group relative flex w-full flex-col overflow-hidden bg-card text-center"
     >
         <!-- Imagen: caja vertical (mǭs alta que ancha), la foto se ajusta sin recortarse -->
-        <div
-            class="relative aspect-[4/5] w-full overflow-hidden bg-card"
-        >
+        <div class="relative aspect-[4/5] w-full overflow-hidden bg-card">
             <img
                 v-if="product.thumbnail_url || product.image_url"
                 :src="product.thumbnail_url || product.image_url"
@@ -47,14 +45,16 @@ function formatPrice(price: number): string {
             <!-- Agotado / stock bajo -->
             <span
                 v-if="product.stock <= 0"
-                class="absolute right-0 top-0 flex items-center gap-1 bg-danger px-3 py-1 text-sm text-danger-foreground"
+                class="absolute top-0 right-0 flex items-center gap-1 bg-danger px-3 py-1 text-sm text-danger-foreground"
             >
                 <XCircle class="h-4 w-4" />
                 Agotado
             </span>
             <span
-                v-else-if="product.min_stock && product.stock <= product.min_stock"
-                class="absolute right-0 top-0 flex items-center gap-1 bg-warning px-3 py-1 text-sm text-warning-foreground"
+                v-else-if="
+                    product.min_stock && product.stock <= product.min_stock
+                "
+                class="absolute top-0 right-0 flex items-center gap-1 bg-warning px-3 py-1 text-sm text-warning-foreground"
             >
                 <AlertTriangle class="h-4 w-4" />
                 Stock bajo
@@ -62,7 +62,7 @@ function formatPrice(price: number): string {
 
             <!-- Acciones de administración (solo al pasar el mouse) -->
             <div
-                class="absolute left-0 top-0 flex gap-1 opacity-0 transition-opacity duration-200 focus-within:opacity-100 group-hover:opacity-100"
+                class="absolute top-0 left-0 flex gap-1 opacity-0 transition-opacity duration-200 group-hover:opacity-100 focus-within:opacity-100"
             >
                 <Link
                     :href="`/productos/${product.id}/edit`"
@@ -85,7 +85,7 @@ function formatPrice(price: number): string {
         <!-- Contenido inferior: marca, nombre (3 líneas) y precio -->
         <div class="flex flex-1 flex-col px-2 pb-2">
             <p class="mt-4 text-lg text-muted-foreground">
-                {{ product.category?.name || "Sin categoría" }}
+                {{ product.category?.name || 'Sin categoría' }}
             </p>
 
             <h3

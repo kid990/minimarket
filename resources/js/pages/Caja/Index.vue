@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { useForm } from "@inertiajs/vue3";
-import { Wallet } from "@lucide/vue";
+import { computed } from 'vue';
+import { useForm } from '@inertiajs/vue3';
+import { Wallet } from '@lucide/vue';
 
 interface Sesion {
     id: number;
@@ -39,29 +39,29 @@ const props = defineProps<Props>();
 
 const abrirForm = useForm({
     monto_inicial: 0,
-    notas: "",
+    notas: '',
 });
 
 const cerrarForm = useForm({
     monto_contado: 0,
-    notas: "",
+    notas: '',
 });
 
 const metodos = [
-    { key: "efectivo", label: "Efectivo" },
-    { key: "yape", label: "Yape" },
-    { key: "plin", label: "Plin" },
-    { key: "tarjeta", label: "Tarjeta" },
+    { key: 'efectivo', label: 'Efectivo' },
+    { key: 'yape', label: 'Yape' },
+    { key: 'plin', label: 'Plin' },
+    { key: 'tarjeta', label: 'Tarjeta' },
 ];
 
 const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(value);
 
 const formatDateTime = (value: string | null) =>
-    value ? new Date(value).toLocaleString("es-PE") : "—";
+    value ? new Date(value).toLocaleString('es-PE') : '—';
 
 const diferencia = computed(() => {
     if (!props.resumen) {
@@ -69,19 +69,22 @@ const diferencia = computed(() => {
     }
 
     return Number(
-        (Number(cerrarForm.monto_contado || 0) - props.resumen.esperado_efectivo).toFixed(2),
+        (
+            Number(cerrarForm.monto_contado || 0) -
+            props.resumen.esperado_efectivo
+        ).toFixed(2),
     );
 });
 
 const abrirCaja = () => {
-    abrirForm.post("/caja/abrir", {
+    abrirForm.post('/caja/abrir', {
         preserveScroll: true,
         onSuccess: () => abrirForm.reset(),
     });
 };
 
 const cerrarCaja = () => {
-    cerrarForm.post("/caja/cerrar", {
+    cerrarForm.post('/caja/cerrar', {
         preserveScroll: true,
     });
 };
@@ -94,7 +97,9 @@ const cerrarCaja = () => {
                 <Wallet class="h-6 w-6" />
             </div>
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
                     Caja
                 </h1>
                 <p class="text-muted-foreground">
@@ -103,7 +108,10 @@ const cerrarCaja = () => {
             </div>
         </div>
 
-        <div v-if="!sesion" class="max-w-md rounded-xl border border-border bg-card p-6">
+        <div
+            v-if="!sesion"
+            class="max-w-md rounded-xl border border-border bg-card p-6"
+        >
             <h2 class="text-lg font-semibold text-foreground">Abrir caja</h2>
             <p class="mt-1 text-sm text-muted-foreground">
                 Registra el efectivo inicial para comenzar a vender.
@@ -120,7 +128,10 @@ const cerrarCaja = () => {
                         min="0"
                         class="mt-1 w-full rounded-lg border border-input px-3 py-2 text-sm text-foreground"
                     />
-                    <p v-if="abrirForm.errors.monto_inicial" class="mt-1 text-xs text-danger">
+                    <p
+                        v-if="abrirForm.errors.monto_inicial"
+                        class="mt-1 text-xs text-danger"
+                    >
                         {{ abrirForm.errors.monto_inicial }}
                     </p>
                 </div>
@@ -147,14 +158,20 @@ const cerrarCaja = () => {
         <template v-else>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div class="rounded-xl border border-border bg-card p-4">
-                    <p class="text-sm text-muted-foreground">Efectivo inicial</p>
-                    <p class="mt-1 font-mono text-xl font-semibold text-foreground">
+                    <p class="text-sm text-muted-foreground">
+                        Efectivo inicial
+                    </p>
+                    <p
+                        class="mt-1 font-mono text-xl font-semibold text-foreground"
+                    >
                         {{ formatCurrency(sesion.monto_inicial) }}
                     </p>
                 </div>
                 <div class="rounded-xl border border-border bg-card p-4">
                     <p class="text-sm text-muted-foreground">Ventas</p>
-                    <p class="mt-1 font-mono text-xl font-semibold text-foreground">
+                    <p
+                        class="mt-1 font-mono text-xl font-semibold text-foreground"
+                    >
                         {{ formatCurrency(resumen?.total_ventas ?? 0) }}
                     </p>
                     <p class="text-xs text-muted-foreground">
@@ -162,8 +179,12 @@ const cerrarCaja = () => {
                     </p>
                 </div>
                 <div class="rounded-xl border border-border bg-card p-4">
-                    <p class="text-sm text-muted-foreground">Efectivo esperado</p>
-                    <p class="mt-1 font-mono text-xl font-semibold text-foreground">
+                    <p class="text-sm text-muted-foreground">
+                        Efectivo esperado
+                    </p>
+                    <p
+                        class="mt-1 font-mono text-xl font-semibold text-foreground"
+                    >
                         {{ formatCurrency(resumen?.esperado_efectivo ?? 0) }}
                     </p>
                 </div>
@@ -177,31 +198,53 @@ const cerrarCaja = () => {
 
             <div class="grid gap-4 lg:grid-cols-2">
                 <div class="rounded-xl border border-border bg-card p-4">
-                    <h2 class="font-semibold text-foreground">Ventas por método</h2>
+                    <h2 class="font-semibold text-foreground">
+                        Ventas por método
+                    </h2>
                     <table class="mt-3 w-full text-sm">
                         <thead>
-                            <tr class="border-b border-border text-left text-muted-foreground">
+                            <tr
+                                class="border-b border-border text-left text-muted-foreground"
+                            >
                                 <th class="py-2">Método</th>
                                 <th class="py-2 text-right">Cantidad</th>
                                 <th class="py-2 text-right">Total</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr v-for="metodo in metodos" :key="metodo.key" class="border-b border-border/60">
+                            <tr
+                                v-for="metodo in metodos"
+                                :key="metodo.key"
+                                class="border-b border-border/60"
+                            >
                                 <td class="py-2">{{ metodo.label }}</td>
                                 <td class="py-2 text-right">
-                                    {{ resumen?.por_metodo[metodo.key]?.cantidad ?? 0 }}
+                                    {{
+                                        resumen?.por_metodo[metodo.key]
+                                            ?.cantidad ?? 0
+                                    }}
                                 </td>
                                 <td class="py-2 text-right font-mono">
-                                    {{ formatCurrency(resumen?.por_metodo[metodo.key]?.total ?? 0) }}
+                                    {{
+                                        formatCurrency(
+                                            resumen?.por_metodo[metodo.key]
+                                                ?.total ?? 0,
+                                        )
+                                    }}
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                     <div class="mt-3 flex justify-between text-sm">
-                        <span class="text-muted-foreground">Devoluciones en efectivo</span>
+                        <span class="text-muted-foreground"
+                            >Devoluciones en efectivo</span
+                        >
                         <span class="font-mono text-foreground">
-                            {{ formatCurrency(resumen?.devoluciones_efectivo ?? 0) }}
+                            {{
+                                formatCurrency(
+                                    resumen?.devoluciones_efectivo ?? 0,
+                                )
+                            }}
                         </span>
                     </div>
                 </div>
@@ -213,7 +256,9 @@ const cerrarCaja = () => {
                     </p>
                     <form class="mt-3 space-y-3" @submit.prevent="cerrarCaja">
                         <div>
-                            <label class="block text-sm font-medium text-foreground/80">
+                            <label
+                                class="block text-sm font-medium text-foreground/80"
+                            >
                                 Efectivo contado
                             </label>
                             <input
@@ -225,7 +270,9 @@ const cerrarCaja = () => {
                             />
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-muted-foreground">Diferencia</span>
+                            <span class="text-muted-foreground"
+                                >Diferencia</span
+                            >
                             <span
                                 :class="[
                                     'font-mono font-semibold',
@@ -240,7 +287,9 @@ const cerrarCaja = () => {
                             </span>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-foreground/80">
+                            <label
+                                class="block text-sm font-medium text-foreground/80"
+                            >
                                 Notas (opcional)
                             </label>
                             <textarea
@@ -265,13 +314,18 @@ const cerrarCaja = () => {
             <div class="border-b border-border px-4 py-3">
                 <h2 class="font-semibold text-foreground">Últimos cierres</h2>
             </div>
-            <div v-if="historial.length === 0" class="p-4 text-sm text-muted-foreground">
+            <div
+                v-if="historial.length === 0"
+                class="p-4 text-sm text-muted-foreground"
+            >
                 Aún no hay cierres.
             </div>
             <div v-else class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b border-border bg-muted/50 text-left text-muted-foreground">
+                        <tr
+                            class="border-b border-border bg-muted/50 text-left text-muted-foreground"
+                        >
                             <th class="px-4 py-2">Cierre</th>
                             <th class="px-4 py-2">Cajero</th>
                             <th class="px-4 py-2 text-right">Inicial</th>
@@ -281,12 +335,30 @@ const cerrarCaja = () => {
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="cierre in historial" :key="cierre.id" class="border-b border-border/60">
-                            <td class="px-4 py-2">{{ formatDateTime(cierre.cerrada_en) }}</td>
-                            <td class="px-4 py-2 font-medium text-foreground">{{ cierre.cajero }}</td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(cierre.monto_inicial) }}</td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(cierre.monto_esperado_efectivo) }}</td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(cierre.monto_contado) }}</td>
+                        <tr
+                            v-for="cierre in historial"
+                            :key="cierre.id"
+                            class="border-b border-border/60"
+                        >
+                            <td class="px-4 py-2">
+                                {{ formatDateTime(cierre.cerrada_en) }}
+                            </td>
+                            <td class="px-4 py-2 font-medium text-foreground">
+                                {{ cierre.cajero }}
+                            </td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{ formatCurrency(cierre.monto_inicial) }}
+                            </td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{
+                                    formatCurrency(
+                                        cierre.monto_esperado_efectivo,
+                                    )
+                                }}
+                            </td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{ formatCurrency(cierre.monto_contado) }}
+                            </td>
                             <td
                                 :class="[
                                     'px-4 py-2 text-right font-mono font-semibold',

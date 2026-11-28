@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Link, useForm } from "@inertiajs/vue3";
-import { ArrowLeft } from "@lucide/vue";
-import { toast } from "vue-sonner";
-import Button from "@/components/Button.vue";
-import FormField from "@/components/FormField.vue";
-import ImageUpload from "@/components/ImageUpload.vue";
-import type { Category, Product } from "@/types";
+import { Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import Button from '@/components/Button.vue';
+import FormField from '@/components/FormField.vue';
+import ImageUpload from '@/components/ImageUpload.vue';
+import type { Category, Product } from '@/types';
 
 interface Props {
     product: Product;
@@ -16,10 +16,10 @@ const props = defineProps<Props>();
 
 const form = useForm({
     name: props.product.name,
-    description: props.product.description || "",
+    description: props.product.description || '',
     category_id: props.product.category_id,
-    sku: props.product.sku || "",
-    barcode: props.product.barcode || "",
+    sku: props.product.sku || '',
+    barcode: props.product.barcode || '',
     price: props.product.price,
     cost: props.product.cost || 0,
     stock: props.product.stock,
@@ -33,13 +33,12 @@ const handleImageChange = (file: File | null) => {
 };
 
 const submit = () => {
-    form.post(`/productos/${props.product.id}`, {
-        _method: "put",
+    form.put(`/productos/${props.product.id}`, {
         onSuccess: () => {
-            toast.success("Producto actualizado exitosamente");
+            toast.success('Producto actualizado exitosamente');
         },
         onError: (errors) => {
-            toast.error("Error al actualizar el producto");
+            toast.error('Error al actualizar el producto');
             console.error(errors);
         },
     });
@@ -47,31 +46,37 @@ const submit = () => {
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <!-- Header -->
         <div class="flex items-center gap-4">
             <Link
                 href="/productos"
-                class="p-2 hover:bg-muted rounded-lg transition-colors"
+                class="rounded-lg p-2 transition-colors hover:bg-muted"
             >
-                <ArrowLeft class="w-6 h-6 text-muted-foreground" />
+                <ArrowLeft class="h-6 w-6 text-muted-foreground" />
             </Link>
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
                     Editar Producto
                 </h1>
-                <p class="text-muted-foreground mt-1">{{ product.name }}</p>
+                <p class="mt-1 text-muted-foreground">{{ product.name }}</p>
             </div>
         </div>
 
         <!-- Form -->
         <form
             @submit.prevent="submit"
-            class="bg-card rounded-xl border border-border p-6 max-w-2xl"
+            class="max-w-2xl rounded-xl border border-border bg-card p-6"
         >
             <div class="space-y-6">
                 <!-- Basic Info -->
-                <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+                <div
+                    class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+                >
                     <h2 class="text-lg font-semibold text-foreground">
                         Información Básica
                     </h2>
@@ -85,7 +90,7 @@ const submit = () => {
                         <input
                             v-model="form.name"
                             type="text"
-                            class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                            class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                             placeholder="Nombre del producto"
                         />
                     </FormField>
@@ -98,7 +103,7 @@ const submit = () => {
                         <textarea
                             v-model="form.description"
                             rows="3"
-                            class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent resize-none"
+                            class="w-full resize-none rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                             placeholder="Descripción del producto"
                         />
                     </FormField>
@@ -111,11 +116,9 @@ const submit = () => {
                     >
                         <select
                             v-model.number="form.category_id"
-                            class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                            class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                         >
-                            <option :value="null">
-                                Seleccionar categoría
-                            </option>
+                            <option :value="null">Seleccionar categoría</option>
                             <option
                                 v-for="category in props.categories"
                                 :key="category.id"
@@ -142,7 +145,7 @@ const submit = () => {
                             <input
                                 v-model="form.sku"
                                 type="text"
-                                class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                                 placeholder="p.ej. PROD-001"
                             />
                         </FormField>
@@ -156,7 +159,7 @@ const submit = () => {
                                 v-model="form.barcode"
                                 type="text"
                                 @keydown.enter.prevent
-                                class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                                 placeholder="Escanea o escribe el código"
                             />
                         </FormField>
@@ -172,7 +175,7 @@ const submit = () => {
                                 type="number"
                                 step="0.01"
                                 min="0"
-                                class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                                 placeholder="0.00"
                             />
                         </FormField>
@@ -189,7 +192,7 @@ const submit = () => {
                                 type="number"
                                 step="0.01"
                                 min="0"
-                                class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                                class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                                 placeholder="0.00"
                             />
                         </FormField>
@@ -204,11 +207,12 @@ const submit = () => {
                                 type="number"
                                 min="0"
                                 readonly
-                                class="w-full px-4 py-2 border border-input rounded-lg bg-muted focus:ring-2 focus:ring-ring focus:border-transparent"
+                                class="w-full rounded-lg border border-input bg-muted px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                                 placeholder="0"
                             />
                             <p class="mt-1 text-xs text-muted-foreground">
-                                El stock se modifica con entradas/salidas en Inventario.
+                                El stock se modifica con entradas/salidas en
+                                Inventario.
                             </p>
                         </FormField>
                     </div>
@@ -222,7 +226,7 @@ const submit = () => {
                             v-model.number="form.min_stock"
                             type="number"
                             min="0"
-                            class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                            class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                             placeholder="0"
                         />
                     </FormField>
@@ -251,14 +255,14 @@ const submit = () => {
                         <input
                             v-model="form.is_active"
                             type="checkbox"
-                            class="w-4 h-4 rounded border-input text-primary focus:ring-ring cursor-pointer"
+                            class="h-4 w-4 cursor-pointer rounded border-input text-primary focus:ring-ring"
                         />
                         <span class="text-foreground/80">Producto activo</span>
                     </label>
                 </div>
 
                 <!-- Actions -->
-                <div class="flex gap-4 pt-6 border-t">
+                <div class="flex gap-4 border-t pt-6">
                     <Link href="/productos" class="flex-1">
                         <Button variant="secondary" class="w-full">
                             Cancelar

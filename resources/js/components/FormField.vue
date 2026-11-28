@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed } from 'vue';
 
 interface Props {
     label?: string;
@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<Props>(), {
 });
 
 const errorText = computed(() => {
-    if (!props.error) return "";
+    if (!props.error) return '';
     return Array.isArray(props.error) ? props.error[0] : props.error;
 });
 
@@ -36,7 +36,7 @@ const hasError = computed(() => !!errorText.value);
             <slot />
         </div>
 
-        <p v-if="errorText" class="text-sm text-danger font-medium">
+        <p v-if="errorText" class="text-sm font-medium text-danger">
             {{ errorText }}
         </p>
         <p v-else-if="hint" class="text-sm text-muted-foreground">{{ hint }}</p>

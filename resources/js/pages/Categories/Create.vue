@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { Link, useForm } from "@inertiajs/vue3";
-import { ArrowLeft } from "@lucide/vue";
-import { toast } from "vue-sonner";
-import Button from "@/components/Button.vue";
-import FormField from "@/components/FormField.vue";
+import { Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import Button from '@/components/Button.vue';
+import FormField from '@/components/FormField.vue';
 
 const form = useForm({
-    name: "",
-    description: "",
+    name: '',
+    description: '',
 });
 
 const submit = () => {
-    form.post("/categorias", {
+    form.post('/categorias', {
         onSuccess: () => {
-            toast.success("Categoría creada exitosamente");
+            toast.success('Categoría creada exitosamente');
         },
         onError: (errors) => {
-            toast.error("Error al crear la categoría");
+            toast.error('Error al crear la categoría');
             console.error(errors);
         },
     });
@@ -24,27 +24,33 @@ const submit = () => {
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <!-- Header -->
         <div class="flex items-center gap-4">
             <Link
                 href="/categorias"
-                class="p-2 hover:bg-muted rounded-lg transition-colors"
+                class="rounded-lg p-2 transition-colors hover:bg-muted"
             >
-                <ArrowLeft class="w-6 h-6 text-muted-foreground" />
+                <ArrowLeft class="h-6 w-6 text-muted-foreground" />
             </Link>
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
                     Crear Categoría
                 </h1>
-                <p class="text-muted-foreground mt-1">Agrega una nueva categoría</p>
+                <p class="mt-1 text-muted-foreground">
+                    Agrega una nueva categoría
+                </p>
             </div>
         </div>
 
         <!-- Form -->
         <form
             @submit.prevent="submit"
-            class="bg-card rounded-xl border border-border p-6 max-w-2xl"
+            class="max-w-2xl rounded-xl border border-border bg-card p-6"
         >
             <div class="space-y-6">
                 <FormField
@@ -56,7 +62,7 @@ const submit = () => {
                     <input
                         v-model="form.name"
                         type="text"
-                        class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent"
+                        class="w-full rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                         placeholder="Nombre de la categoría"
                     />
                 </FormField>
@@ -69,13 +75,13 @@ const submit = () => {
                     <textarea
                         v-model="form.description"
                         rows="3"
-                        class="w-full px-4 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent resize-none"
+                        class="w-full resize-none rounded-lg border border-input px-4 py-2 focus:border-transparent focus:ring-2 focus:ring-ring"
                         placeholder="Descripción de la categoría"
                     />
                 </FormField>
 
                 <!-- Actions -->
-                <div class="flex gap-4 pt-6 border-t">
+                <div class="flex gap-4 border-t pt-6">
                     <Link href="/categorias" class="flex-1">
                         <Button variant="secondary" class="w-full">
                             Cancelar

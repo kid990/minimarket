@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import { Link, router, usePage } from "@inertiajs/vue3";
-import { Search, Plus, AlertCircle, Edit2, Trash2 } from "@lucide/vue";
-import { toast } from "vue-sonner";
-import Button from "@/components/Button.vue";
-import type { Sale, PaginationMeta, PageProps } from "@/types";
+import { ref, computed } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { Search, Plus, AlertCircle, Edit2, Trash2 } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import Button from '@/components/Button.vue';
+import type { Sale, PaginationMeta, PageProps } from '@/types';
 
 interface Props {
     sales: {
@@ -15,7 +15,7 @@ interface Props {
 
 const props = defineProps<Props>();
 const page = usePage<PageProps>();
-const searchQuery = ref("");
+const searchQuery = ref('');
 
 const filteredSales = computed(() => {
     if (!searchQuery.value) return props.sales.data;
@@ -28,16 +28,16 @@ const filteredSales = computed(() => {
     );
 });
 
-const isAdmin = computed(() => page.props.auth.user?.role === "admin");
+const isAdmin = computed(() => page.props.auth.user?.role === 'admin');
 
 const handleVoid = (saleId: number) => {
-    if (confirm("¿Anular esta venta? Se repondrá el stock de los productos.")) {
+    if (confirm('¿Anular esta venta? Se repondrá el stock de los productos.')) {
         router.delete(`/ventas/${saleId}`, {
             onSuccess: () => {
-                toast.success("Venta anulada correctamente");
+                toast.success('Venta anulada correctamente');
             },
             onError: () => {
-                toast.error("No se pudo anular la venta");
+                toast.error('No se pudo anular la venta');
             },
         });
     }
@@ -45,66 +45,69 @@ const handleVoid = (saleId: number) => {
 
 const getStatusLabel = (status: string) => {
     const labels: Record<string, string> = {
-        draft: "Borrador",
-        pending: "Pendiente",
-        paid: "Pagada",
-        cancelled: "Cancelada",
+        draft: 'Borrador',
+        pending: 'Pendiente',
+        paid: 'Pagada',
+        cancelled: 'Cancelada',
     };
     return labels[status] || status;
 };
 
 const getStatusBadgeClass = (status: string) => {
     const classes: Record<string, string> = {
-        draft: "bg-muted/50 text-foreground/80",
-        pending: "bg-warning/10 text-warning",
-        paid: "bg-success/10 text-success",
-        cancelled: "bg-danger/10 text-danger",
+        draft: 'bg-muted/50 text-foreground/80',
+        pending: 'bg-warning/10 text-warning',
+        paid: 'bg-success/10 text-success',
+        cancelled: 'bg-danger/10 text-danger',
     };
-    return classes[status] || "bg-muted/50 text-foreground/80";
+    return classes[status] || 'bg-muted/50 text-foreground/80';
 };
 
 const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    return new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(value);
 };
 
 const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString("es-PE");
+    return new Date(date).toLocaleDateString('es-PE');
 };
 
 const getSunatBadgeClass = (status?: string | null) => {
     const classes: Record<string, string> = {
-        accepted:
-            "bg-success/10 text-success",
-        pending:
-            "bg-warning/10 text-warning",
-        rejected:
-            "bg-danger/10 text-danger",
-        error: "bg-danger/10 text-danger",
+        accepted: 'bg-success/10 text-success',
+        pending: 'bg-warning/10 text-warning',
+        rejected: 'bg-danger/10 text-danger',
+        error: 'bg-danger/10 text-danger',
     };
-    return classes[status ?? ""] || "bg-muted/50 text-foreground/80";
+    return classes[status ?? ''] || 'bg-muted/50 text-foreground/80';
 };
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <!-- Header -->
         <div
             class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
         >
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">Ventas</h1>
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
+                    Ventas
+                </h1>
                 <p class="mt-1 text-muted-foreground">
                     Gestiona tus ventas y comprobantes
                 </p>
             </div>
             <Link
                 href="/punto-de-venta"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-5 h-5" />
+                <Plus class="h-5 w-5" />
                 <span>Nueva Venta</span>
             </Link>
         </div>
@@ -112,13 +115,13 @@ const getSunatBadgeClass = (status?: string | null) => {
         <!-- Search Bar -->
         <div class="relative">
             <Search
-                class="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
+                class="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-muted-foreground"
             />
             <input
                 v-model="searchQuery"
                 type="text"
                 placeholder="Buscar por comprobante o cliente..."
-                class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                class="w-full rounded-lg border border-input bg-card py-2 pr-4 pl-10 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/20 focus:outline-none"
             />
         </div>
 
@@ -148,16 +151,16 @@ const getSunatBadgeClass = (status?: string | null) => {
             <p class="mt-1 text-muted-foreground">
                 {{
                     searchQuery
-                        ? "No se encontraron ventas que coincidan con tu búsqueda"
-                        : "Comienza registrando tu primera venta en el Punto de Venta"
+                        ? 'No se encontraron ventas que coincidan con tu búsqueda'
+                        : 'Comienza registrando tu primera venta en el Punto de Venta'
                 }}
             </p>
             <Link
                 v-if="!searchQuery"
                 href="/punto-de-venta"
-                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-4 h-4" />
+                <Plus class="h-4 w-4" />
                 <span>Ir al Punto de Venta</span>
             </Link>
         </div>
@@ -222,7 +225,7 @@ const getSunatBadgeClass = (status?: string | null) => {
                         <tr
                             v-for="sale in filteredSales"
                             :key="sale.id"
-                            class="hover:bg-muted/50 transition-colors"
+                            class="transition-colors hover:bg-muted/50"
                         >
                             <td class="px-6 py-4">
                                 <Link
@@ -238,7 +241,8 @@ const getSunatBadgeClass = (status?: string | null) => {
                                     class="flex -space-x-2"
                                 >
                                     <img
-                                        v-for="image in (sale.product_images ?? [])"
+                                        v-for="image in sale.product_images ??
+                                        []"
                                         :key="image.name"
                                         :src="image.image_url"
                                         :alt="image.name"
@@ -246,13 +250,22 @@ const getSunatBadgeClass = (status?: string | null) => {
                                         class="h-10 w-10 rounded-lg border-2 border-card bg-card object-contain p-0.5"
                                     />
                                     <span
-                                        v-if="(sale.items_count ?? 0) > (sale.product_images?.length ?? 0)"
+                                        v-if="
+                                            (sale.items_count ?? 0) >
+                                            (sale.product_images?.length ?? 0)
+                                        "
                                         class="flex h-10 w-10 items-center justify-center rounded-lg border-2 border-card bg-muted text-xs font-medium text-muted-foreground"
                                     >
-                                        +{{ (sale.items_count ?? 0) - (sale.product_images?.length ?? 0) }}
+                                        +{{
+                                            (sale.items_count ?? 0) -
+                                            (sale.product_images?.length ?? 0)
+                                        }}
                                     </span>
                                 </div>
-                                <span v-else class="text-sm text-muted-foreground">
+                                <span
+                                    v-else
+                                    class="text-sm text-muted-foreground"
+                                >
                                     —
                                 </span>
                             </td>
@@ -263,7 +276,10 @@ const getSunatBadgeClass = (status?: string | null) => {
                                 >
                                     {{ sale.document_label }}
                                 </div>
-                                <div v-else class="text-sm text-muted-foreground">
+                                <div
+                                    v-else
+                                    class="text-sm text-muted-foreground"
+                                >
                                     —
                                 </div>
                                 <span
@@ -303,7 +319,7 @@ const getSunatBadgeClass = (status?: string | null) => {
                                     {{ formatCurrency(sale.total) }}
                                 </div>
                                 <div class="text-xs text-muted-foreground">
-                                    {{ sale.payment_method_label || "—" }}
+                                    {{ sale.payment_method_label || '—' }}
                                 </div>
                             </td>
                             <td class="px-6 py-4 text-right">
@@ -317,9 +333,9 @@ const getSunatBadgeClass = (status?: string | null) => {
                                 >
                                     <Link
                                         :href="`/ventas/${sale.id}/edit`"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground hover:bg-muted transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground transition-colors hover:bg-muted"
                                     >
-                                        <Edit2 class="w-4 h-4" />
+                                        <Edit2 class="h-4 w-4" />
                                     </Link>
                                     <button
                                         v-if="
@@ -327,10 +343,10 @@ const getSunatBadgeClass = (status?: string | null) => {
                                             sale.status !== 'cancelled'
                                         "
                                         @click="handleVoid(sale.id)"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger transition-colors hover:bg-danger/10"
                                         title="Anular venta"
                                     >
-                                        <Trash2 class="w-4 h-4" />
+                                        <Trash2 class="h-4 w-4" />
                                     </button>
                                 </div>
                             </td>

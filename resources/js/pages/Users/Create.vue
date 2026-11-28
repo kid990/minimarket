@@ -1,21 +1,21 @@
 <script setup lang="ts">
-import { Link, useForm } from "@inertiajs/vue3";
-import { ArrowLeft } from "@lucide/vue";
-import { toast } from "vue-sonner";
-import Button from "@/components/Button.vue";
-import FormField from "@/components/FormField.vue";
+import { Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import Button from '@/components/Button.vue';
+import FormField from '@/components/FormField.vue';
 
 const form = useForm({
-    name: "",
-    email: "",
-    role: "cajero" as "admin" | "cajero",
-    password: "",
-    password_confirmation: "",
+    name: '',
+    email: '',
+    role: 'cajero' as 'admin' | 'cajero',
+    password: '',
+    password_confirmation: '',
 });
 
 const submit = () => {
-    form.post("/usuarios", {
-        onSuccess: () => toast.success("Usuario creado correctamente"),
+    form.post('/usuarios', {
+        onSuccess: () => toast.success('Usuario creado correctamente'),
         onError: (errors) => {
             Object.keys(errors).forEach((key) => {
                 toast.error(errors[key as keyof typeof errors]);
@@ -26,16 +26,20 @@ const submit = () => {
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4 max-w-2xl">
+    <div
+        class="flex h-full max-w-2xl flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <div class="mb-6 flex items-center gap-4">
             <Link
                 href="/usuarios"
-                class="rounded-lg p-2 hover:bg-muted transition-colors"
+                class="rounded-lg p-2 transition-colors hover:bg-muted"
             >
                 <ArrowLeft class="h-5 w-5 text-muted-foreground" />
             </Link>
             <div>
-                <h1 class="text-2xl font-semibold text-foreground">Nuevo Usuario</h1>
+                <h1 class="text-2xl font-semibold text-foreground">
+                    Nuevo Usuario
+                </h1>
                 <p class="text-muted-foreground">
                     Crea un administrador o un cajero para tu tienda
                 </p>
@@ -44,7 +48,7 @@ const submit = () => {
 
         <form
             @submit.prevent="submit"
-            class="rounded-xl border border-border bg-card p-6 space-y-6"
+            class="space-y-6 rounded-xl border border-border bg-card p-6"
         >
             <FormField
                 label="Nombre"
@@ -65,12 +69,14 @@ const submit = () => {
             />
 
             <div>
-                <label class="block text-sm font-medium text-foreground/80 mb-1">
+                <label
+                    class="mb-1 block text-sm font-medium text-foreground/80"
+                >
                     Rol *
                 </label>
                 <select
                     v-model="form.role"
-                    class="w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                    class="w-full rounded-lg border border-input px-4 py-2 text-foreground focus:border-primary focus:ring-2 focus:ring-ring/20 focus:outline-none"
                 >
                     <option value="cajero">Cajero</option>
                     <option value="admin">Administrador</option>
@@ -102,7 +108,7 @@ const submit = () => {
                 />
             </div>
 
-            <div class="flex gap-3 pt-6 border-t border-border">
+            <div class="flex gap-3 border-t border-border pt-6">
                 <Button
                     type="submit"
                     :disabled="form.processing"
@@ -112,7 +118,7 @@ const submit = () => {
                 </Button>
                 <Link
                     href="/usuarios"
-                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-muted px-4 py-2 text-foreground hover:bg-border transition-colors"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-muted px-4 py-2 text-foreground transition-colors hover:bg-border"
                 >
                     Cancelar
                 </Link>

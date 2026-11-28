@@ -11,9 +11,9 @@ Documento funcional y técnico de la lógica actual: ventas, pagos, código de b
 - Aplicación **Laravel 13 + Inertia + Vue 3 + Tailwind**.
 - SaaS **multi-tienda**: cada tienda tiene sus propios productos, ventas, caja e inventario.
 - Roles:
-  - `superadmin`: gestiona tiendas/plataforma.
-  - `admin`: catálogo, compras, inventario, reportes, usuarios, clientes.
-  - `cajero`: POS, ventas, devoluciones y caja.
+    - `superadmin`: gestiona tiendas/plataforma.
+    - `admin`: catálogo, compras, inventario, reportes, usuarios, clientes.
+    - `cajero`: POS, ventas, devoluciones y caja.
 
 ### Flujo general
 
@@ -39,11 +39,11 @@ flowchart LR
 - Todas las tablas de negocio tienen `tienda_id`.
 - El modelo `Tienda` se expone al frontend como `tenant` en los props de autenticación.
 - Las rutas del **starter kit** se mantienen:
-  - `/dashboard`
-  - `/settings/profile`
-  - `/settings/security`
-  - `/settings/password`
-  - `/settings/appearance`
+    - `/dashboard`
+    - `/settings/profile`
+    - `/settings/security`
+    - `/settings/password`
+    - `/settings/appearance`
 
 ### Tienda actual
 
@@ -72,8 +72,8 @@ Los clientes **no se registran a mano**. Se crean automáticamente desde la vent
 - Límite: 20 consultas por minuto por usuario.
 - Caché: 24 horas por documento.
 - Proveedor: apisperu (`https://dniruc.apisperu.com/api/v1`).
-  - DNI → nombres y apellidos (RENIEC).
-  - RUC → razón social, dirección, estado y condición (SUNAT).
+    - DNI → nombres y apellidos (RENIEC).
+    - RUC → razón social, dirección, estado y condición (SUNAT).
 - Si el RUC no está **ACTIVO/HABIDO**, se bloquea la factura.
 
 ### Variables de entorno
@@ -154,10 +154,10 @@ sequenceDiagram
 ### Recepción
 
 - Si la compra se guarda como **Recibida** y no fue procesada:
-  - Suma stock por cada item.
-  - Crea un movimiento `entrada_compra`.
-  - Actualiza el costo con **promedio ponderado**.
-  - Marca `inventario_procesado = true`.
+    - Suma stock por cada item.
+    - Crea un movimiento `entrada_compra`.
+    - Actualiza el costo con **promedio ponderado**.
+    - Marca `inventario_procesado = true`.
 - Una compra ya recibida **no vuelve a sumar stock** y sus items quedan bloqueados.
 
 ### Escaneo en compras
@@ -237,10 +237,10 @@ flowchart TD
 - Ruta: `/devoluciones`
 - Se selecciona una venta y los productos a devolver.
 - Campos:
-  - Fecha.
-  - Motivo.
-  - **Método de reembolso**: efectivo, Yape, Plin o Tarjeta.
-  - **Reingresa stock**: sí/no (por defecto sí).
+    - Fecha.
+    - Motivo.
+    - **Método de reembolso**: efectivo, Yape, Plin o Tarjeta.
+    - **Reingresa stock**: sí/no (por defecto sí).
 - Si reingresa stock, crea movimiento `entrada_devolucion`.
 - Si el reembolso es **efectivo**, se descuenta del efectivo esperado en el arqueo de la caja asociada a la venta.
 - No se puede devolver más de lo vendido ni más de lo pendiente.
@@ -255,14 +255,14 @@ flowchart TD
 
 ### Tipos de movimiento
 
-| Tipo | Dirección | Origen |
-|---|---|---|
-| `entrada_compra` | entrada | Compra recibida |
-| `entrada_devolucion` | entrada | Devolución de cliente |
-| `entrada_manual` | entrada | Stock inicial, conteo, donación |
-| `salida_venta` | salida | Venta POS o manual pagada |
-| `salida_manual` | salida | Merma, pérdida, ajuste |
-| `entrada_anulacion` | entrada | Anulación de venta |
+| Tipo                 | Dirección | Origen                          |
+| -------------------- | --------- | ------------------------------- |
+| `entrada_compra`     | entrada   | Compra recibida                 |
+| `entrada_devolucion` | entrada   | Devolución de cliente           |
+| `entrada_manual`     | entrada   | Stock inicial, conteo, donación |
+| `salida_venta`       | salida    | Venta POS o manual pagada       |
+| `salida_manual`      | salida    | Merma, pérdida, ajuste          |
+| `entrada_anulacion`  | entrada   | Anulación de venta              |
 
 Cada movimiento guarda:
 
@@ -369,14 +369,14 @@ NUBEFACT_TIMEOUT=30
 - Ventas sin documento usan `cliente_tipo_de_documento = "-"` y `cliente_numero_de_documento = "-"`.
 - El precio del producto **incluye IGV**.
 - Nubefact recibe:
-  - `precio_unitario` con IGV.
-  - `valor_unitario` sin IGV.
-  - Totales calculados desde las líneas.
+    - `precio_unitario` con IGV.
+    - `valor_unitario` sin IGV.
+    - Totales calculados desde las líneas.
 - Respuesta guardada:
-  - Estado (`pending`, `accepted`, `rejected`, `error`).
-  - Código y descripción SUNAT.
-  - Hash.
-  - Enlaces PDF, XML y CDR.
+    - Estado (`pending`, `accepted`, `rejected`, `error`).
+    - Código y descripción SUNAT.
+    - Hash.
+    - Enlaces PDF, XML y CDR.
 - Se puede reintentar la emisión desde el detalle de la venta.
 
 ### Servicios
@@ -391,22 +391,22 @@ NUBEFACT_TIMEOUT=30
 
 ### Tablas principales
 
-| Tabla | Descripción |
-|---|---|
-| `tiendas` | Negocios/minimarkets |
-| `users` | Usuarios + `tienda_id`, `rol` |
-| `categorias` | Categorías por tienda |
-| `productos` | Catálogo, stock, barcode |
-| `clientes` | Clientes automáticos y consumidor final |
-| `proveedores` | Proveedores |
-| `compras` | Órdenes de compra |
-| `detalle_compras` | Items de compra |
-| `ventas` | Ventas/comprobantes |
-| `detalle_ventas` | Items de venta |
-| `devoluciones` | Devoluciones |
-| `detalle_devoluciones` | Items devueltos |
-| `sesiones_caja` | Aperturas/cierres de caja |
-| `movimientos_inventario` | Kardex |
+| Tabla                    | Descripción                             |
+| ------------------------ | --------------------------------------- |
+| `tiendas`                | Negocios/minimarkets                    |
+| `users`                  | Usuarios + `tienda_id`, `rol`           |
+| `categorias`             | Categorías por tienda                   |
+| `productos`              | Catálogo, stock, barcode                |
+| `clientes`               | Clientes automáticos y consumidor final |
+| `proveedores`            | Proveedores                             |
+| `compras`                | Órdenes de compra                       |
+| `detalle_compras`        | Items de compra                         |
+| `ventas`                 | Ventas/comprobantes                     |
+| `detalle_ventas`         | Items de venta                          |
+| `devoluciones`           | Devoluciones                            |
+| `detalle_devoluciones`   | Items devueltos                         |
+| `sesiones_caja`          | Aperturas/cierres de caja               |
+| `movimientos_inventario` | Kardex                                  |
 
 ### Columnas clave
 
@@ -441,23 +441,23 @@ erDiagram
 
 ## 13. Rutas principales
 
-| Ruta | Nombre | Acceso |
-|---|---|---|
-| `/punto-de-venta` | `punto-venta.index` | Admin/Cajero |
-| `/caja` | `caja.index` | Admin/Cajero |
-| `/ventas` | `ventas.index` | Admin/Cajero |
-| `/devoluciones` | `devoluciones.index` | Admin/Cajero |
-| `/clientes` | `clientes.index` | Solo admin |
-| `/productos` | `productos.index` | Solo admin |
-| `/compras` | `compras.index` | Solo admin |
-| `/inventario` | `inventario.index` | Solo admin |
-| `/categorias` | `categorias.index` | Solo admin |
-| `/proveedores` | `proveedores.index` | Solo admin |
-| `/reportes` | `reportes.index` | Solo admin |
-| `/usuarios` | `usuarios.index` | Solo admin |
-| `/tiendas` | `tiendas.index` | Solo superadmin |
-| `/mi-tienda` | `mi-tienda.edit` | Admin |
-| `/documento/consultar` | `documento.consultar` | Admin/Cajero |
+| Ruta                   | Nombre                | Acceso          |
+| ---------------------- | --------------------- | --------------- |
+| `/punto-de-venta`      | `punto-venta.index`   | Admin/Cajero    |
+| `/caja`                | `caja.index`          | Admin/Cajero    |
+| `/ventas`              | `ventas.index`        | Admin/Cajero    |
+| `/devoluciones`        | `devoluciones.index`  | Admin/Cajero    |
+| `/clientes`            | `clientes.index`      | Solo admin      |
+| `/productos`           | `productos.index`     | Solo admin      |
+| `/compras`             | `compras.index`       | Solo admin      |
+| `/inventario`          | `inventario.index`    | Solo admin      |
+| `/categorias`          | `categorias.index`    | Solo admin      |
+| `/proveedores`         | `proveedores.index`   | Solo admin      |
+| `/reportes`            | `reportes.index`      | Solo admin      |
+| `/usuarios`            | `usuarios.index`      | Solo admin      |
+| `/tiendas`             | `tiendas.index`       | Solo superadmin |
+| `/mi-tienda`           | `mi-tienda.edit`      | Admin           |
+| `/documento/consultar` | `documento.consultar` | Admin/Cajero    |
 
 ---
 
@@ -539,13 +539,13 @@ vendor/bin/pint
 
 ### Usuarios demo
 
-| Email | Rol | Contraseña |
-|---|---|---|
+| Email                        | Rol        | Contraseña |
+| ---------------------------- | ---------- | ---------- |
 | `superadmin@minimarket.test` | superadmin | `password` |
-| `admin@minimarket.test` | admin | `password` |
-| `cajero@minimarket.test` | cajero | `password` |
-| `demo@example.com` | admin | `password` |
-| `another@example.com` | admin | `password` |
+| `admin@minimarket.test`      | admin      | `password` |
+| `cajero@minimarket.test`     | cajero     | `password` |
+| `demo@example.com`           | admin      | `password` |
+| `another@example.com`        | admin      | `password` |
 
 ---
 
@@ -594,10 +594,10 @@ Pasos para corregirlo:
 2. Si el RUC está **BAJA DE OFICIO**, regularizarlo/rehabilitarlo en SUNAT o usar un RUC válido.
 3. En Nubefact → **Configuración → Locales y series**, revisar las series disponibles y crear/habilitar las que uses (`B001`/`F001` o `BBB1`/`FFF1`).
 4. Si usas las series por defecto, agregar en `.env`:
-   ```env
-   NUBEFACT_SERIE_BOLETA=BBB1
-   NUBEFACT_SERIE_FACTURA=FFF1
-   ```
+    ```env
+    NUBEFACT_SERIE_BOLETA=BBB1
+    NUBEFACT_SERIE_FACTURA=FFF1
+    ```
 5. Ejecutar `php artisan config:clear` si se cambiaron variables en `.env`.
 6. Volver a la venta y usar **Emitir comprobante** para reintentar.
 

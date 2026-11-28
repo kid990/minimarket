@@ -1,22 +1,22 @@
 <script setup lang="ts">
-import { Head, Link } from "@inertiajs/vue3";
-import { Edit2, ScanBarcode, Store } from "@lucide/vue";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/vue3';
+import { Edit2, ScanBarcode, Store } from '@lucide/vue';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
-import { dashboard } from "@/routes";
+} from '@/components/ui/card';
+import { dashboard } from '@/routes';
 
 defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: "Dashboard",
+                title: 'Dashboard',
                 href: dashboard(),
             },
         ],
@@ -88,31 +88,31 @@ const { stats, recentSales, lowStockProducts, topProducts, platform } =
     defineProps<Props>();
 
 const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(value);
 
-const formatDate = (date: string) => new Date(date).toLocaleDateString("es-PE");
+const formatDate = (date: string) => new Date(date).toLocaleDateString('es-PE');
 
 const getStatusLabel = (status: string) => {
     const labels: Record<string, string> = {
-        draft: "Borrador",
-        pending: "Pendiente",
-        paid: "Pagada",
-        cancelled: "Cancelada",
+        draft: 'Borrador',
+        pending: 'Pendiente',
+        paid: 'Pagada',
+        cancelled: 'Cancelada',
     };
     return labels[status] || status;
 };
 
 const getStatusVariant = (status: string) => {
-    const variants: Record<string, "secondary" | "outline" | "destructive"> = {
-        draft: "outline",
-        pending: "outline",
-        paid: "secondary",
-        cancelled: "destructive",
+    const variants: Record<string, 'secondary' | 'outline' | 'destructive'> = {
+        draft: 'outline',
+        pending: 'outline',
+        paid: 'secondary',
+        cancelled: 'destructive',
     };
-    return variants[status] || "outline";
+    return variants[status] || 'outline';
 };
 </script>
 
@@ -137,7 +137,7 @@ const getStatusVariant = (status: string) => {
                 </div>
                 <Button as-child>
                     <Link href="/tiendas">
-                        <Store class="w-4 h-4" />
+                        <Store class="h-4 w-4" />
                         Administrar tiendas
                     </Link>
                 </Button>
@@ -190,8 +190,8 @@ const getStatusVariant = (status: string) => {
                         <CardTitle>Tiendas</CardTitle>
                         <CardDescription>
                             {{ platform.cashiers_total }} de
-                            {{ platform.cashier_limit_total }} cajeros usados
-                            en total
+                            {{ platform.cashier_limit_total }} cajeros usados en
+                            total
                         </CardDescription>
                     </div>
                     <Link
@@ -213,31 +213,29 @@ const getStatusVariant = (status: string) => {
                     <div v-else class="overflow-x-auto">
                         <table class="w-full">
                             <thead>
-                                <tr
-                                    class="border-y border-border bg-muted/50"
-                                >
+                                <tr class="border-y border-border bg-muted/50">
                                     <th
-                                        class="px-4 py-2 text-left text-xs font-medium uppercase text-muted-foreground"
+                                        class="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase"
                                     >
                                         Tienda
                                     </th>
                                     <th
-                                        class="px-4 py-2 text-left text-xs font-medium uppercase text-muted-foreground"
+                                        class="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase"
                                     >
                                         Estado
                                     </th>
                                     <th
-                                        class="px-4 py-2 text-left text-xs font-medium uppercase text-muted-foreground"
+                                        class="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase"
                                     >
                                         Cajeros
                                     </th>
                                     <th
-                                        class="px-4 py-2 text-left text-xs font-medium uppercase text-muted-foreground"
+                                        class="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase"
                                     >
                                         Usuarios
                                     </th>
                                     <th
-                                        class="px-4 py-2 text-right text-xs font-medium uppercase text-muted-foreground"
+                                        class="px-4 py-2 text-right text-xs font-medium text-muted-foreground uppercase"
                                     >
                                         Acciones
                                     </th>
@@ -262,8 +260,8 @@ const getStatusVariant = (status: string) => {
                                         >
                                             {{
                                                 store.is_active
-                                                    ? "Activa"
-                                                    : "Inactiva"
+                                                    ? 'Activa'
+                                                    : 'Inactiva'
                                             }}
                                         </Badge>
                                     </td>
@@ -306,7 +304,7 @@ const getStatusVariant = (status: string) => {
                 </div>
                 <Button as-child>
                     <Link href="/punto-de-venta">
-                        <ScanBarcode class="w-4 h-4" />
+                        <ScanBarcode class="h-4 w-4" />
                         Abrir punto de venta
                     </Link>
                 </Button>
@@ -391,22 +389,22 @@ const getStatusVariant = (status: string) => {
                                         class="border-y border-border bg-muted/50"
                                     >
                                         <th
-                                            class="px-4 py-2 text-left text-xs font-medium uppercase text-muted-foreground"
+                                            class="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase"
                                         >
                                             Factura
                                         </th>
                                         <th
-                                            class="px-4 py-2 text-left text-xs font-medium uppercase text-muted-foreground"
+                                            class="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase"
                                         >
                                             Cliente
                                         </th>
                                         <th
-                                            class="px-4 py-2 text-left text-xs font-medium uppercase text-muted-foreground"
+                                            class="px-4 py-2 text-left text-xs font-medium text-muted-foreground uppercase"
                                         >
                                             Estado
                                         </th>
                                         <th
-                                            class="px-4 py-2 text-right text-xs font-medium uppercase text-muted-foreground"
+                                            class="px-4 py-2 text-right text-xs font-medium text-muted-foreground uppercase"
                                         >
                                             Total
                                         </th>
@@ -428,7 +426,11 @@ const getStatusVariant = (status: string) => {
                                             <div
                                                 class="text-xs text-muted-foreground"
                                             >
-                                                {{ formatDate(sale.invoice_date) }}
+                                                {{
+                                                    formatDate(
+                                                        sale.invoice_date,
+                                                    )
+                                                }}
                                             </div>
                                         </td>
                                         <td class="px-4 py-3 text-sm">
@@ -437,10 +439,14 @@ const getStatusVariant = (status: string) => {
                                         <td class="px-4 py-3">
                                             <Badge
                                                 :variant="
-                                                    getStatusVariant(sale.status)
+                                                    getStatusVariant(
+                                                        sale.status,
+                                                    )
                                                 "
                                             >
-                                                {{ getStatusLabel(sale.status) }}
+                                                {{
+                                                    getStatusLabel(sale.status)
+                                                }}
                                             </Badge>
                                         </td>
                                         <td

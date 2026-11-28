@@ -6,9 +6,10 @@ export interface User {
     id: number;
     name: string;
     email: string;
-    role: "superadmin" | "admin" | "cajero";
+    avatar?: string;
+    role: 'superadmin' | 'admin' | 'cajero';
     tenant_id: number | null;
-    email_verified_at?: string;
+    email_verified_at?: string | null;
 }
 
 export interface Tenant {
@@ -28,6 +29,7 @@ export interface Category {
     name: string;
     description?: string;
     tenant_id: number;
+    product_count?: number;
 }
 
 export interface Customer {
@@ -37,7 +39,7 @@ export interface Customer {
     phone?: string | null;
     address?: string | null;
     identification_number?: string | null;
-    type?: "individual" | "business";
+    type?: 'individual' | 'business';
     is_active?: boolean;
     tenant_id?: number;
     created_at?: string;
@@ -96,7 +98,7 @@ export interface Purchase {
     purchase_order_number: string;
     supplier: Supplier;
     supplier_id: number;
-    status: "draft" | "pending" | "received" | "cancelled";
+    status: 'draft' | 'pending' | 'received' | 'cancelled';
     status_color?: string;
     order_date: string;
     expected_delivery_date?: string;
@@ -127,24 +129,30 @@ export interface Sale {
     invoice_number: string;
     customer: Customer;
     customer_id: number;
-    status: "draft" | "pending" | "paid" | "cancelled";
+    status: 'draft' | 'pending' | 'paid' | 'cancelled';
     status_color?: string;
-    document_type?: "factura" | "boleta" | null;
+    document_type?: 'factura' | 'boleta' | null;
     customer_document?: string | null;
     customer_name?: string | null;
     customer_address?: string | null;
-    payment_method?: "efectivo" | "yape" | "plin" | "tarjeta" | null;
+    payment_method?: 'efectivo' | 'yape' | 'plin' | 'tarjeta' | null;
     payment_method_label?: string | null;
     change?: number;
     items_count?: number;
     product_images?: { name: string; image_url: string }[];
-    metodo_pago?: "efectivo" | "yape" | "plin" | "tarjeta" | null;
+    metodo_pago?: 'efectivo' | 'yape' | 'plin' | 'tarjeta' | null;
     vuelto?: number;
     document_series?: string | null;
     document_number?: number | null;
     document_label?: string | null;
     electronic_number?: string | null;
-    sunat_status?: "pending" | "accepted" | "generated" | "rejected" | "error" | null;
+    sunat_status?:
+        | 'pending'
+        | 'accepted'
+        | 'generated'
+        | 'rejected'
+        | 'error'
+        | null;
     sunat_status_label?: string | null;
     sunat_status_color?: string | null;
     sunat_code?: string | null;
@@ -200,7 +208,14 @@ export interface PaginationMeta {
     path: string;
 }
 
-export type { BreadcrumbItem, NavItem } from "./navigation";
+export type { BreadcrumbItem, NavItem } from './navigation';
+export type {
+    Appearance,
+    ResolvedAppearance,
+    AppVariant,
+    FlashToast,
+} from './ui';
+export type { TwoFactorConfigContent } from './auth';
 
 export interface PageProps {
     [key: string]: unknown;

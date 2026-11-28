@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Link, useForm } from "@inertiajs/vue3";
-import { ArrowLeft } from "@lucide/vue";
-import { toast } from "vue-sonner";
-import Button from "@/components/Button.vue";
-import FormField from "@/components/FormField.vue";
+import { Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import Button from '@/components/Button.vue';
+import FormField from '@/components/FormField.vue';
 
 interface Props {
     store: {
@@ -23,15 +23,15 @@ const props = defineProps<Props>();
 const form = useForm({
     name: props.store.name,
     email: props.store.email,
-    phone: props.store.phone ?? "",
-    address: props.store.address ?? "",
+    phone: props.store.phone ?? '',
+    address: props.store.address ?? '',
     max_cashiers: props.store.max_cashiers,
     is_active: props.store.is_active,
 });
 
 const submit = () => {
     form.put(`/tiendas/${props.store.id}`, {
-        onSuccess: () => toast.success("Tienda actualizada correctamente"),
+        onSuccess: () => toast.success('Tienda actualizada correctamente'),
         onError: (errors) => {
             Object.keys(errors).forEach((key) => {
                 toast.error(errors[key as keyof typeof errors]);
@@ -42,11 +42,13 @@ const submit = () => {
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4 max-w-2xl">
+    <div
+        class="flex h-full max-w-2xl flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <div class="mb-6 flex items-center gap-4">
             <Link
                 href="/tiendas"
-                class="rounded-lg p-2 hover:bg-muted transition-colors"
+                class="rounded-lg p-2 transition-colors hover:bg-muted"
             >
                 <ArrowLeft class="h-5 w-5 text-muted-foreground" />
             </Link>
@@ -63,7 +65,7 @@ const submit = () => {
 
         <form
             @submit.prevent="submit"
-            class="rounded-xl border border-border bg-card p-6 space-y-6"
+            class="space-y-6 rounded-xl border border-border bg-card p-6"
         >
             <FormField
                 label="Nombre"
@@ -115,7 +117,7 @@ const submit = () => {
                 <span class="text-sm text-foreground/80">Tienda activa</span>
             </label>
 
-            <div class="flex gap-3 pt-6 border-t border-border">
+            <div class="flex gap-3 border-t border-border pt-6">
                 <Button
                     type="submit"
                     :disabled="form.processing"
@@ -125,7 +127,7 @@ const submit = () => {
                 </Button>
                 <Link
                     href="/tiendas"
-                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-muted px-4 py-2 text-foreground hover:bg-border transition-colors"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-muted px-4 py-2 text-foreground transition-colors hover:bg-border"
                 >
                     Cancelar
                 </Link>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Link } from "@inertiajs/vue3";
-import { ArrowLeft, Edit2, History, ImageOff } from "@lucide/vue";
-import type { Product } from "@/types";
+import { Link } from '@inertiajs/vue3';
+import { ArrowLeft, Edit2, History, ImageOff } from '@lucide/vue';
+import type { Product } from '@/types';
 
 interface Props {
     product: Product;
@@ -10,9 +10,9 @@ interface Props {
 const props = defineProps<Props>();
 
 const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(value);
 </script>
 
@@ -26,11 +26,13 @@ const formatCurrency = (value: number) =>
                 <ArrowLeft class="h-5 w-5" />
             </Link>
             <div class="min-w-0 flex-1">
-                <h1 class="truncate text-2xl font-semibold tracking-tight text-foreground">
+                <h1
+                    class="truncate text-2xl font-semibold tracking-tight text-foreground"
+                >
                     {{ product.name }}
                 </h1>
                 <p class="mt-1 text-muted-foreground">
-                    {{ product.category?.name || "Sin categoría" }}
+                    {{ product.category?.name || 'Sin categoría' }}
                 </p>
             </div>
             <Link
@@ -50,7 +52,9 @@ const formatCurrency = (value: number) =>
         </div>
 
         <div class="grid gap-6 lg:grid-cols-3">
-            <div class="flex items-center justify-center overflow-hidden rounded-xl border border-border bg-card">
+            <div
+                class="flex items-center justify-center overflow-hidden rounded-xl border border-border bg-card"
+            >
                 <img
                     v-if="product.thumbnail_url || product.image_url"
                     :src="product.thumbnail_url || product.image_url"
@@ -66,13 +70,19 @@ const formatCurrency = (value: number) =>
                 </div>
             </div>
 
-            <div class="space-y-4 rounded-xl border border-border bg-card p-6 lg:col-span-2">
+            <div
+                class="space-y-4 rounded-xl border border-border bg-card p-6 lg:col-span-2"
+            >
                 <div>
-                    <h2 class="text-sm font-semibold uppercase text-muted-foreground">
+                    <h2
+                        class="text-sm font-semibold text-muted-foreground uppercase"
+                    >
                         Descripción
                     </h2>
-                    <p class="mt-2 whitespace-pre-line text-sm text-foreground/80">
-                        {{ product.description || "Sin descripción." }}
+                    <p
+                        class="mt-2 text-sm whitespace-pre-line text-foreground/80"
+                    >
+                        {{ product.description || 'Sin descripción.' }}
                     </p>
                 </div>
 
@@ -80,41 +90,55 @@ const formatCurrency = (value: number) =>
                     <div>
                         <dt class="text-sm text-muted-foreground">SKU</dt>
                         <dd class="font-medium text-foreground">
-                            {{ product.sku || "—" }}
+                            {{ product.sku || '—' }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-muted-foreground">Código de barras</dt>
+                        <dt class="text-sm text-muted-foreground">
+                            Código de barras
+                        </dt>
                         <dd class="font-mono text-foreground">
-                            {{ product.barcode || "—" }}
+                            {{ product.barcode || '—' }}
                         </dd>
                     </div>
                     <div>
                         <dt class="text-sm text-muted-foreground">Categoría</dt>
                         <dd class="font-medium text-foreground">
-                            {{ product.category?.name || "Sin categoría" }}
+                            {{ product.category?.name || 'Sin categoría' }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-muted-foreground">Precio de venta</dt>
-                        <dd class="font-mono text-lg font-semibold text-success">
+                        <dt class="text-sm text-muted-foreground">
+                            Precio de venta
+                        </dt>
+                        <dd
+                            class="font-mono text-lg font-semibold text-success"
+                        >
                             {{ formatCurrency(product.price) }}
                         </dd>
                     </div>
                     <div>
                         <dt class="text-sm text-muted-foreground">Costo</dt>
                         <dd class="font-mono text-foreground">
-                            {{ product.cost ? formatCurrency(product.cost) : "—" }}
+                            {{
+                                product.cost
+                                    ? formatCurrency(product.cost)
+                                    : '—'
+                            }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-muted-foreground">Stock actual</dt>
+                        <dt class="text-sm text-muted-foreground">
+                            Stock actual
+                        </dt>
                         <dd class="font-medium text-foreground">
                             {{ product.stock }}
                         </dd>
                     </div>
                     <div>
-                        <dt class="text-sm text-muted-foreground">Stock mínimo</dt>
+                        <dt class="text-sm text-muted-foreground">
+                            Stock mínimo
+                        </dt>
                         <dd class="font-medium text-foreground">
                             {{ product.min_stock ?? 0 }}
                         </dd>
@@ -130,7 +154,7 @@ const formatCurrency = (value: number) =>
                                         : 'bg-muted text-foreground/80',
                                 ]"
                             >
-                                {{ product.is_active ? "Activo" : "Inactivo" }}
+                                {{ product.is_active ? 'Activo' : 'Inactivo' }}
                             </span>
                         </dd>
                     </div>

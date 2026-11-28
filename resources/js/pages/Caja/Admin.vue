@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { Wallet } from "@lucide/vue";
+import { computed } from 'vue';
+import { Wallet } from '@lucide/vue';
 
 interface Abierta {
     id: number;
@@ -49,13 +49,13 @@ const totalEsperado = computed(() =>
 );
 
 const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("es-PE", {
-        style: "currency",
-        currency: "PEN",
+    new Intl.NumberFormat('es-PE', {
+        style: 'currency',
+        currency: 'PEN',
     }).format(value);
 
 const formatDateTime = (value: string | null) =>
-    value ? new Date(value).toLocaleString("es-PE") : "—";
+    value ? new Date(value).toLocaleString('es-PE') : '—';
 </script>
 
 <template>
@@ -65,7 +65,9 @@ const formatDateTime = (value: string | null) =>
                 <Wallet class="h-6 w-6" />
             </div>
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
                     Caja
                 </h1>
                 <p class="text-muted-foreground">
@@ -108,13 +110,18 @@ const formatDateTime = (value: string | null) =>
             <div class="border-b border-border px-4 py-3">
                 <h2 class="font-semibold text-foreground">Cajas abiertas</h2>
             </div>
-            <div v-if="abiertas.length === 0" class="p-4 text-sm text-muted-foreground">
+            <div
+                v-if="abiertas.length === 0"
+                class="p-4 text-sm text-muted-foreground"
+            >
                 No hay cajas abiertas.
             </div>
             <div v-else class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b border-border bg-muted/50 text-left text-muted-foreground">
+                        <tr
+                            class="border-b border-border bg-muted/50 text-left text-muted-foreground"
+                        >
                             <th class="px-4 py-2">Cajero</th>
                             <th class="px-4 py-2 text-right">Inicial</th>
                             <th class="px-4 py-2 text-right">Ventas</th>
@@ -123,15 +130,29 @@ const formatDateTime = (value: string | null) =>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="abierta in abiertas" :key="abierta.id" class="border-b border-border/60">
-                            <td class="px-4 py-2 font-medium text-foreground">{{ abierta.cajero }}</td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(abierta.monto_inicial) }}</td>
+                        <tr
+                            v-for="abierta in abiertas"
+                            :key="abierta.id"
+                            class="border-b border-border/60"
+                        >
+                            <td class="px-4 py-2 font-medium text-foreground">
+                                {{ abierta.cajero }}
+                            </td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{ formatCurrency(abierta.monto_inicial) }}
+                            </td>
                             <td class="px-4 py-2 text-right font-mono">
                                 {{ formatCurrency(abierta.total_ventas) }}
-                                <span class="text-xs text-muted-foreground">({{ abierta.cantidad_ventas }})</span>
+                                <span class="text-xs text-muted-foreground"
+                                    >({{ abierta.cantidad_ventas }})</span
+                                >
                             </td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(abierta.esperado_efectivo) }}</td>
-                            <td class="px-4 py-2 text-muted-foreground">{{ formatDateTime(abierta.abierta_en) }}</td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{ formatCurrency(abierta.esperado_efectivo) }}
+                            </td>
+                            <td class="px-4 py-2 text-muted-foreground">
+                                {{ formatDateTime(abierta.abierta_en) }}
+                            </td>
                         </tr>
                     </tbody>
                 </table>
@@ -142,13 +163,18 @@ const formatDateTime = (value: string | null) =>
             <div class="border-b border-border px-4 py-3">
                 <h2 class="font-semibold text-foreground">Últimos cierres</h2>
             </div>
-            <div v-if="historial.length === 0" class="p-4 text-sm text-muted-foreground">
+            <div
+                v-if="historial.length === 0"
+                class="p-4 text-sm text-muted-foreground"
+            >
                 Aún no hay cierres.
             </div>
             <div v-else class="overflow-x-auto">
                 <table class="w-full text-sm">
                     <thead>
-                        <tr class="border-b border-border bg-muted/50 text-left text-muted-foreground">
+                        <tr
+                            class="border-b border-border bg-muted/50 text-left text-muted-foreground"
+                        >
                             <th class="px-4 py-2">Cierre</th>
                             <th class="px-4 py-2">Cajero</th>
                             <th class="px-4 py-2 text-right">Inicial</th>
@@ -158,12 +184,30 @@ const formatDateTime = (value: string | null) =>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr v-for="cierre in historial" :key="cierre.id" class="border-b border-border/60">
-                            <td class="px-4 py-2">{{ formatDateTime(cierre.cerrada_en) }}</td>
-                            <td class="px-4 py-2 font-medium text-foreground">{{ cierre.cajero }}</td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(cierre.monto_inicial) }}</td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(cierre.monto_esperado_efectivo) }}</td>
-                            <td class="px-4 py-2 text-right font-mono">{{ formatCurrency(cierre.monto_contado) }}</td>
+                        <tr
+                            v-for="cierre in historial"
+                            :key="cierre.id"
+                            class="border-b border-border/60"
+                        >
+                            <td class="px-4 py-2">
+                                {{ formatDateTime(cierre.cerrada_en) }}
+                            </td>
+                            <td class="px-4 py-2 font-medium text-foreground">
+                                {{ cierre.cajero }}
+                            </td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{ formatCurrency(cierre.monto_inicial) }}
+                            </td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{
+                                    formatCurrency(
+                                        cierre.monto_esperado_efectivo,
+                                    )
+                                }}
+                            </td>
+                            <td class="px-4 py-2 text-right font-mono">
+                                {{ formatCurrency(cierre.monto_contado) }}
+                            </td>
                             <td
                                 :class="[
                                     'px-4 py-2 text-right font-mono font-semibold',

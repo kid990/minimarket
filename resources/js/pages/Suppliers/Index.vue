@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { ref, computed } from "vue";
-import { Link, router, usePage } from "@inertiajs/vue3";
-import { Search, Plus, AlertCircle, Edit2, Trash2 } from "@lucide/vue";
-import { toast } from "vue-sonner";
-import Button from "@/components/Button.vue";
-import type { Supplier, PaginationMeta } from "@/types";
+import { ref, computed } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { Search, Plus, AlertCircle, Edit2, Trash2 } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import Button from '@/components/Button.vue';
+import type { Supplier, PaginationMeta, PageProps } from '@/types';
 
 interface Props {
     suppliers: {
@@ -24,8 +24,8 @@ interface SupplierRecord {
 }
 
 const props = defineProps<Props>();
-const page = usePage();
-const searchQuery = ref("");
+const page = usePage<PageProps>();
+const searchQuery = ref('');
 
 const filteredSuppliers = computed(() => {
     if (!searchQuery.value) return props.suppliers.data as SupplierRecord[];
@@ -40,31 +40,35 @@ const filteredSuppliers = computed(() => {
 });
 
 const handleDelete = (supplierId: number) => {
-    if (confirm("¿Estás seguro de que deseas eliminar este proveedor?")) {
+    if (confirm('¿Estás seguro de que deseas eliminar este proveedor?')) {
         router.delete(`/proveedores/${supplierId}`, {
             onSuccess: () => {
-                toast.success("Proveedor eliminado correctamente");
+                toast.success('Proveedor eliminado correctamente');
             },
             onError: (errors) => {
-                toast.error("Error al eliminar el proveedor");
+                toast.error('Error al eliminar el proveedor');
             },
         });
     }
 };
 
 const getStatusBadge = (isActive: boolean) => {
-    return isActive ? "Activo" : "Inactivo";
+    return isActive ? 'Activo' : 'Inactivo';
 };
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <!-- Header -->
         <div
             class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
         >
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
                     Proveedores
                 </h1>
                 <p class="mt-1 text-muted-foreground">
@@ -73,9 +77,9 @@ const getStatusBadge = (isActive: boolean) => {
             </div>
             <Link
                 href="/proveedores/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-5 h-5" />
+                <Plus class="h-5 w-5" />
                 <span>Nuevo Proveedor</span>
             </Link>
         </div>
@@ -83,13 +87,13 @@ const getStatusBadge = (isActive: boolean) => {
         <!-- Search Bar -->
         <div class="relative">
             <Search
-                class="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
+                class="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 text-muted-foreground"
             />
             <input
                 v-model="searchQuery"
                 type="text"
                 placeholder="Buscar por nombre, email o teléfono..."
-                class="w-full rounded-lg border border-input bg-card py-2 pl-10 pr-4 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-ring/20"
+                class="w-full rounded-lg border border-input bg-card py-2 pr-4 pl-10 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/20 focus:outline-none"
             />
         </div>
 
@@ -119,16 +123,16 @@ const getStatusBadge = (isActive: boolean) => {
             <p class="mt-1 text-muted-foreground">
                 {{
                     searchQuery
-                        ? "No se encontraron proveedores que coincidan con tu búsqueda"
-                        : "Comienza creando tu primer proveedor"
+                        ? 'No se encontraron proveedores que coincidan con tu búsqueda'
+                        : 'Comienza creando tu primer proveedor'
                 }}
             </p>
             <Link
                 v-if="!searchQuery"
                 href="/proveedores/create"
-                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="mt-4 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-4 h-4" />
+                <Plus class="h-4 w-4" />
                 <span>Crear Proveedor</span>
             </Link>
         </div>
@@ -183,7 +187,7 @@ const getStatusBadge = (isActive: boolean) => {
                         <tr
                             v-for="supplier in filteredSuppliers"
                             :key="supplier.id"
-                            class="hover:bg-muted/50 transition-colors"
+                            class="transition-colors hover:bg-muted/50"
                         >
                             <td class="px-6 py-4">
                                 <div
@@ -199,17 +203,17 @@ const getStatusBadge = (isActive: boolean) => {
                             </td>
                             <td class="px-6 py-4">
                                 <div class="text-sm text-muted-foreground">
-                                    {{ supplier.phone || "—" }}
+                                    {{ supplier.phone || '—' }}
                                 </div>
                             </td>
                             <td class="px-6 py-4">
                                 <div class="text-sm text-muted-foreground">
-                                    {{ supplier.contact_person || "—" }}
+                                    {{ supplier.contact_person || '—' }}
                                 </div>
                             </td>
                             <td class="px-6 py-4">
                                 <div class="text-sm text-muted-foreground">
-                                    {{ supplier.payment_terms || "—" }}
+                                    {{ supplier.payment_terms || '—' }}
                                 </div>
                             </td>
                             <td class="px-6 py-4">
@@ -230,15 +234,15 @@ const getStatusBadge = (isActive: boolean) => {
                                 >
                                     <Link
                                         :href="`/proveedores/${supplier.id}/edit`"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground hover:bg-muted transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground transition-colors hover:bg-muted"
                                     >
-                                        <Edit2 class="w-4 h-4" />
+                                        <Edit2 class="h-4 w-4" />
                                     </Link>
                                     <button
                                         @click="handleDelete(supplier.id)"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger transition-colors hover:bg-danger/10"
                                     >
-                                        <Trash2 class="w-4 h-4" />
+                                        <Trash2 class="h-4 w-4" />
                                     </button>
                                 </div>
                             </td>

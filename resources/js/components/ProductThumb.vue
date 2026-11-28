@@ -1,31 +1,29 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { Package } from "@lucide/vue";
+import { computed } from 'vue';
+import { Package } from '@lucide/vue';
 
 interface Props {
     src?: string | null;
     alt: string;
-    size?: "sm" | "md" | "lg";
+    size?: 'sm' | 'md' | 'lg';
 }
 
 const props = withDefaults(defineProps<Props>(), {
     src: null,
-    size: "sm",
+    size: 'sm',
 });
 
 const sizeClass = computed(() => {
     const sizes = {
-        sm: "h-10 w-10",
-        md: "h-14 w-14",
-        lg: "h-16 w-16",
+        sm: 'h-10 w-10',
+        md: 'h-14 w-14',
+        lg: 'h-16 w-16',
     };
 
     return sizes[props.size];
 });
 
-const paddingClass = computed(() =>
-    props.size === "sm" ? "p-0.5" : "p-1",
-);
+const paddingClass = computed(() => (props.size === 'sm' ? 'p-0.5' : 'p-1'));
 </script>
 
 <template>

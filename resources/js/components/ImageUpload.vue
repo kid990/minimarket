@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref } from "vue";
-import { ImagePlus, RefreshCw, X } from "@lucide/vue";
+import { computed, onBeforeUnmount, ref } from 'vue';
+import { ImagePlus, RefreshCw, X } from '@lucide/vue';
 
 interface Props {
     label?: string;
@@ -10,9 +10,9 @@ interface Props {
 }
 
 const props = withDefaults(defineProps<Props>(), {
-    label: "Imagen del producto",
+    label: 'Imagen del producto',
     preview: null,
-    hint: "Cuadrada 1:1 · 600 × 600 px · WEBP (también JPG/PNG) · fondo blanco · máx. 4 MB",
+    hint: 'Cuadrada 1:1 · 600 × 600 px · WEBP (también JPG/PNG) · fondo blanco · máx. 4 MB',
 });
 
 const emit = defineEmits<{
@@ -23,11 +23,11 @@ const input = ref<HTMLInputElement | null>(null);
 const dragging = ref(false);
 const previewUrl = ref<string | null>(props.preview);
 const fileName = ref<string | null>(null);
-const localError = ref("");
+const localError = ref('');
 
 const errorText = computed(() => {
     if (localError.value) return localError.value;
-    if (!props.error) return "";
+    if (!props.error) return '';
     return Array.isArray(props.error) ? props.error[0] : props.error;
 });
 
@@ -36,25 +36,25 @@ const hasImage = computed(() => !!previewUrl.value);
 const openPicker = () => input.value?.click();
 
 const applyFile = (file: File) => {
-    localError.value = "";
+    localError.value = '';
 
-    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-        localError.value = "La imagen debe ser JPG, PNG o WEBP.";
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+        localError.value = 'La imagen debe ser JPG, PNG o WEBP.';
         return;
     }
 
     if (file.size > 4 * 1024 * 1024) {
-        localError.value = "La imagen no puede superar los 4 MB.";
+        localError.value = 'La imagen no puede superar los 4 MB.';
         return;
     }
 
-    if (previewUrl.value?.startsWith("blob:")) {
+    if (previewUrl.value?.startsWith('blob:')) {
         URL.revokeObjectURL(previewUrl.value);
     }
 
     fileName.value = file.name;
     previewUrl.value = URL.createObjectURL(file);
-    emit("select", file);
+    emit('select', file);
 };
 
 const onFileChange = (event: Event) => {
@@ -69,27 +69,27 @@ const onDrop = (event: DragEvent) => {
 };
 
 const clearLabel = computed(() =>
-    props.preview ? "Descartar cambio" : "Quitar imagen",
+    props.preview ? 'Descartar cambio' : 'Quitar imagen',
 );
 
 const clearSelection = () => {
-    localError.value = "";
+    localError.value = '';
     fileName.value = null;
 
-    if (previewUrl.value?.startsWith("blob:")) {
+    if (previewUrl.value?.startsWith('blob:')) {
         URL.revokeObjectURL(previewUrl.value);
     }
 
     // Si ya había una imagen guardada, se restaura en lugar de eliminarla.
     previewUrl.value = props.preview;
 
-    if (input.value) input.value.value = "";
+    if (input.value) input.value.value = '';
 
-    emit("select", null);
+    emit('select', null);
 };
 
 onBeforeUnmount(() => {
-    if (previewUrl.value?.startsWith("blob:")) {
+    if (previewUrl.value?.startsWith('blob:')) {
         URL.revokeObjectURL(previewUrl.value);
     }
 });

@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { Link, router, usePage } from "@inertiajs/vue3";
-import { Plus, Edit2, Trash2, AlertCircle } from "@lucide/vue";
-import { toast } from "vue-sonner";
+import { computed } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { Plus, Edit2, Trash2, AlertCircle } from '@lucide/vue';
+import { toast } from 'vue-sonner';
 
 interface UserRecord {
     id: number;
     name: string;
     email: string;
-    role: "admin" | "cajero";
+    role: 'admin' | 'cajero';
     created_at: string;
 }
 
@@ -27,31 +27,38 @@ const flash = computed(
 const handleDelete = (user: UserRecord) => {
     if (confirm(`¿Eliminar al usuario ${user.name}?`)) {
         router.delete(`/usuarios/${user.id}`, {
-            onSuccess: () => toast.success("Usuario eliminado correctamente"),
-            onError: () => toast.error("No se pudo eliminar el usuario"),
+            onSuccess: () => toast.success('Usuario eliminado correctamente'),
+            onError: () => toast.error('No se pudo eliminar el usuario'),
         });
     }
 };
 
-const roleLabel = (role: string) => (role === "admin" ? "Administrador" : "Cajero");
+const roleLabel = (role: string) =>
+    role === 'admin' ? 'Administrador' : 'Cajero';
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <div
             class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
         >
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">Usuarios</h1>
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
+                    Usuarios
+                </h1>
                 <p class="mt-1 text-muted-foreground">
                     Administra quién puede entrar al sistema y con qué rol
                 </p>
             </div>
             <Link
                 href="/usuarios/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-5 h-5" />
+                <Plus class="h-5 w-5" />
                 <span>Nuevo Usuario</span>
             </Link>
         </div>
@@ -116,10 +123,12 @@ const roleLabel = (role: string) => (role === "admin" ? "Administrador" : "Cajer
                         <tr
                             v-for="user in users.data"
                             :key="user.id"
-                            class="hover:bg-muted/50 transition-colors"
+                            class="transition-colors hover:bg-muted/50"
                         >
                             <td class="px-6 py-4">
-                                <div class="text-sm font-medium text-foreground">
+                                <div
+                                    class="text-sm font-medium text-foreground"
+                                >
                                     {{ user.name }}
                                 </div>
                             </td>
@@ -141,18 +150,20 @@ const roleLabel = (role: string) => (role === "admin" ? "Administrador" : "Cajer
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-right">
-                                <div class="flex items-center justify-end gap-2">
+                                <div
+                                    class="flex items-center justify-end gap-2"
+                                >
                                     <Link
                                         :href="`/usuarios/${user.id}/edit`"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground hover:bg-muted transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground transition-colors hover:bg-muted"
                                     >
-                                        <Edit2 class="w-4 h-4" />
+                                        <Edit2 class="h-4 w-4" />
                                     </Link>
                                     <button
                                         @click="handleDelete(user)"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger transition-colors hover:bg-danger/10"
                                     >
-                                        <Trash2 class="w-4 h-4" />
+                                        <Trash2 class="h-4 w-4" />
                                     </button>
                                 </div>
                             </td>

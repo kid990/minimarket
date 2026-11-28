@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed } from "vue";
-import { Link, router, usePage } from "@inertiajs/vue3";
-import { Plus, Edit2, Power, AlertCircle } from "@lucide/vue";
-import { toast } from "vue-sonner";
+import { computed } from 'vue';
+import { Link, router, usePage } from '@inertiajs/vue3';
+import { Plus, Edit2, Power, AlertCircle } from '@lucide/vue';
+import { toast } from 'vue-sonner';
 
 interface StoreRecord {
     id: number;
@@ -28,32 +28,39 @@ const flash = computed(
 );
 
 const deactivate = (store: StoreRecord) => {
-    if (confirm(`¿Desactivar la tienda ${store.name}? Sus datos se conservan.`)) {
+    if (
+        confirm(`¿Desactivar la tienda ${store.name}? Sus datos se conservan.`)
+    ) {
         router.delete(`/tiendas/${store.id}`, {
-            onSuccess: () => toast.success("Tienda desactivada"),
-            onError: () => toast.error("No se pudo desactivar la tienda"),
+            onSuccess: () => toast.success('Tienda desactivada'),
+            onError: () => toast.error('No se pudo desactivar la tienda'),
         });
     }
 };
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+    <div
+        class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <div
             class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
         >
             <div>
-                <h1 class="text-2xl font-semibold tracking-tight text-foreground">Tiendas</h1>
+                <h1
+                    class="text-2xl font-semibold tracking-tight text-foreground"
+                >
+                    Tiendas
+                </h1>
                 <p class="mt-1 text-muted-foreground">
-                    Crea tiendas y define cuántos cajeros puede tener cada
-                    una
+                    Crea tiendas y define cuántos cajeros puede tener cada una
                 </p>
             </div>
             <Link
                 href="/tiendas/create"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground hover:bg-primary/90 transition-colors"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-primary-foreground transition-colors hover:bg-primary/90"
             >
-                <Plus class="w-5 h-5" />
+                <Plus class="h-5 w-5" />
                 <span>Nueva Tienda</span>
             </Link>
         </div>
@@ -128,7 +135,7 @@ const deactivate = (store: StoreRecord) => {
                         <tr
                             v-for="store in stores.data"
                             :key="store.id"
-                            class="hover:bg-muted/50 transition-colors"
+                            class="transition-colors hover:bg-muted/50"
                         >
                             <td class="px-6 py-4">
                                 <div
@@ -177,9 +184,7 @@ const deactivate = (store: StoreRecord) => {
                                     ]"
                                 >
                                     {{
-                                        store.is_active
-                                            ? "Activa"
-                                            : "Inactiva"
+                                        store.is_active ? 'Activa' : 'Inactiva'
                                     }}
                                 </span>
                             </td>
@@ -189,17 +194,17 @@ const deactivate = (store: StoreRecord) => {
                                 >
                                     <Link
                                         :href="`/tiendas/${store.id}/edit`"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground hover:bg-muted transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-muted-foreground transition-colors hover:bg-muted"
                                     >
-                                        <Edit2 class="w-4 h-4" />
+                                        <Edit2 class="h-4 w-4" />
                                     </Link>
                                     <button
                                         v-if="store.is_active"
                                         @click="deactivate(store)"
-                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger hover:bg-danger/10 transition-colors"
+                                        class="inline-flex items-center gap-1 rounded px-2 py-1 text-danger transition-colors hover:bg-danger/10"
                                         title="Desactivar tienda"
                                     >
-                                        <Power class="w-4 h-4" />
+                                        <Power class="h-4 w-4" />
                                     </button>
                                 </div>
                             </td>

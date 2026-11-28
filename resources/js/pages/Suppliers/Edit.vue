@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { Link, useForm } from "@inertiajs/vue3";
-import { ArrowLeft } from "@lucide/vue";
-import { toast } from "vue-sonner";
-import Button from "@/components/Button.vue";
-import FormField from "@/components/FormField.vue";
+import { Link, useForm } from '@inertiajs/vue3';
+import { ArrowLeft } from '@lucide/vue';
+import { toast } from 'vue-sonner';
+import Button from '@/components/Button.vue';
+import FormField from '@/components/FormField.vue';
 
 interface SupplierData {
     id: number;
@@ -26,18 +26,18 @@ const props = defineProps<Props>();
 const form = useForm({
     name: props.supplier.name,
     email: props.supplier.email,
-    phone: props.supplier.phone || "",
-    contact_person: props.supplier.contact_person || "",
-    address: props.supplier.address || "",
-    tax_id: props.supplier.tax_id || "",
-    payment_terms: props.supplier.payment_terms || "",
+    phone: props.supplier.phone || '',
+    contact_person: props.supplier.contact_person || '',
+    address: props.supplier.address || '',
+    tax_id: props.supplier.tax_id || '',
+    payment_terms: props.supplier.payment_terms || '',
     is_active: props.supplier.is_active,
 });
 
 const submit = () => {
     form.put(`/proveedores/${props.supplier.id}`, {
         onSuccess: () => {
-            toast.success("Proveedor actualizado correctamente");
+            toast.success('Proveedor actualizado correctamente');
         },
         onError: (errors) => {
             Object.keys(errors).forEach((key) => {
@@ -49,12 +49,14 @@ const submit = () => {
 </script>
 
 <template>
-    <div class="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4 max-w-2xl">
+    <div
+        class="flex h-full max-w-2xl flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4"
+    >
         <!-- Header -->
         <div class="mb-6 flex items-center gap-4">
             <Link
                 href="/proveedores"
-                class="rounded-lg p-2 hover:bg-muted transition-colors"
+                class="rounded-lg p-2 transition-colors hover:bg-muted"
             >
                 <ArrowLeft class="h-5 w-5 text-muted-foreground" />
             </Link>
@@ -69,7 +71,7 @@ const submit = () => {
         <!-- Form -->
         <form
             @submit.prevent="submit"
-            class="rounded-xl border border-border bg-card p-6 space-y-6"
+            class="space-y-6 rounded-xl border border-border bg-card p-6"
         >
             <!-- Name -->
             <FormField
@@ -153,7 +155,7 @@ const submit = () => {
             </div>
 
             <!-- Actions -->
-            <div class="flex gap-3 pt-6 border-t border-border">
+            <div class="flex gap-3 border-t border-border pt-6">
                 <Button
                     type="submit"
                     :disabled="form.processing"
@@ -163,7 +165,7 @@ const submit = () => {
                 </Button>
                 <Link
                     href="/proveedores"
-                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-muted px-4 py-2 text-foreground hover:bg-border transition-colors disabled:opacity-50"
+                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-muted px-4 py-2 text-foreground transition-colors hover:bg-border disabled:opacity-50"
                 >
                     Cancelar
                 </Link>
